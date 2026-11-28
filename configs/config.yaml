@@ -1,0 +1,86 @@
+# Project 21 - Land cover change mapping with Sentinel-2 (Iraq)
+# Every script reads this file. Change the region / years / classes here, not in code.
+
+project:
+  gee_project: "landcover-iraq-21"     # Google Cloud project registered for Earth Engine (noncommercial, Community tier)
+  drive_folder: "landcover_iraq"       # Google Drive folder the exports land in
+
+aoi:
+  # Default: Baghdad green belt. Options still to confirm with the supervisor:
+  #   baghdad_green_belt  [44.15, 33.10, 44.60, 33.50]
+  #   central_marshes     [46.40, 30.90, 47.10, 31.30]
+  name: baghdad_green_belt
+  bbox: [44.15, 33.10, 44.60, 33.50]   # [min_lon, min_lat, max_lon, max_lat]
+  crs: "EPSG:32638"                    # UTM zone 38N (covers 42E-48E, all of central Iraq)
+  scale: 10                            # metres per pixel
+
+years: [2018, 2025]
+season:                                # same months every year so season is not counted as change
+  start: "04-01"
+  end: "06-30"
+
+sentinel2:
+  # L1C (TOA). Used instead of L2A (S2_SR_HARMONIZED) because L2A has no global
+  # coverage before Dec 2018, and Dynamic World itself is computed from L1C.
+  collection: "COPERNICUS/S2_HARMONIZED"
+  bands: [B2, B3, B4, B5, B6, B7, B8, B8A, B11, B12]   # all 10 m and 20 m bands
+  indices: [NDVI, NDBI, MNDWI]          # MNDWI added on top of the plan: separates water/reeds
+  cloud_score_threshold: 0.60           # Cloud Score+ cs_cdf; higher = stricter
+  max_cloudy_pct: 60                    # drop whole scenes above this
+  index_scale: 10000                    # indices are stored as int16 x 10000
+
+labels:
+  # Label = Dynamic World class voted by most images in the season; agreement =
+  # share of images that voted for it. Pixels below this are ignored in training.
+  # (Averaging DW probabilities instead kept only 17% of pixels at 0.6; this keeps ~79%.)
+  dw_min_agreement: 0.70
+  ignore_index: 255
+
+# Our classes and which Dynamic World classes feed each one.
+# DW classes: water, trees, grass, flooded_vegetation, crops, shrub_and_scrub, built, bare, snow_and_ice
+#
+# Started with 6 (built, crops, trees, water, bare, reeds). On the Baghdad AOI Dynamic
+# World labels only 0.1% of pixels as trees (ESA WorldCover: 17%) and 0% as reeds, so
+# the model could never learn those two. Crops, trees and reeds are merged into one
+# vegetation class. For the marshes AOI, split reeds (flooded_vegetation) back out.
+classes:
+  - {name: built,      name_ar: "مباني",        color: "#c4281b", dw: [built]}
+  - {name: vegetation, name_ar: "غطاء نباتي",   color: "#397d49", dw: [crops, grass, trees, flooded_vegetation]}
+  - {name: water,      name_ar: "ماي",          color: "#419bdf", dw: [water]}
+  - {name: bare,       name_ar: "أرض جرداء",     color: "#a59b8f", dw: [bare, shrub_and_scrub]}
+
+paths:
+  raw: data/raw              # GeoTIFFs downloaded from Drive
+  patches: data/patches      # .npz patches + index.csv + stats.json
+  manual: data/manual        # hand-labelled test points
+  outputs: outputs
+
+patches:
+  size: 256
+  stride: 256
+  block_size: 1024           # geographic split unit (~10 km); a block goes wholly to one split
+  split: {train: 0.70, val: 0.15, test: 0.15}
+  min_valid_fraction: 0.50
+  seed: 42
+
+train:
+  model: unet                # best on test (mIoU 0.916). mlp | unet | unet_resnet34 | unet_resnet34_scratch | deeplabv3plus
+  epochs: 15                 # what the reported results used (CPU); try 50 on a GPU
+  batch_size: 8
+  lr: 0.001
+  weight_decay: 0.0001
+  dice_weight: 1.0
+  num_workers: 0
+  seed: 42
+
+random_forest:
+  pixels_per_class: 20000
+  n_estimators: 200
+  max_test_pixels: 2000000
+
+predict:
+  tile: 256
+  stride: 192                # overlap between tiles, predictions are averaged
+
+change:
+  min_confidence: 0.60       # a pixel counts as changed only if both years are above this

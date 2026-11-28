@@ -1,0 +1,20 @@
+__pycache__/
+*.pyc
+.venv/
+venv/
+.ipynb_checkpoints/
+
+# Large data and results stay out of git
+data/raw/*
+data/patches/*
+outputs/*
+!data/raw/.gitkeep
+!data/patches/.gitkeep
+!outputs/.gitkeep
+*.tif
+*.pt
+*.joblib
+
+# Course PDFs are not ours to publish
+Course Materials/
+temp/
