@@ -1,0 +1,772 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>التقرير التقني: خريطة تغيّر الغطاء الأرضي بالأقمار الصناعية</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;600;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=block" rel="stylesheet">
+<style>
+:root {
+  --ink: #1d2b27;
+  --soft: #5b6662;
+  --line: #ddd7c8;
+  --paper: #f6f2e9;
+  --deep: #1f3d36;
+  --dark: #13231f;
+  --accent: #b84a24;
+  --accent-soft: #e9a07c;
+  --built: #c4281b; --veg: #397d49; --water: #419bdf; --bare: #a59b8f;
+}
+* { box-sizing: border-box; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+@page {
+  size: A4;
+  margin: 20mm 19mm 19mm 19mm;
+  @top-center { content: "خريطة تغيّر الغطاء الأرضي بالأقمار الصناعية · التقرير التقني"; font-family: 'IBM Plex Sans Arabic'; font-size: 7.5pt; color: #8b958f; }
+  @bottom-center { content: counter(page); font-family: 'IBM Plex Sans Arabic'; font-size: 8.5pt; color: #5b6662; }
+}
+@page cover { margin: 0; @top-center { content: none; } @bottom-center { content: none; } }
+html { font-family: 'IBM Plex Sans Arabic', 'Segoe UI', Tahoma, sans-serif; color: var(--ink); font-size: 10.2pt; line-height: 1.85; }
+body { margin: 0; }
+p { margin: 0 0 9pt; text-align: justify; }
+b, strong { font-weight: 600; }
+.en { font-family: 'IBM Plex Sans Arabic', sans-serif; direction: ltr; unicode-bidi: isolate; }
+code, .mono { font-family: 'IBM Plex Mono', Consolas, monospace; font-size: 8.6pt; direction: ltr; unicode-bidi: isolate; background: #f1ede3; padding: 0 3pt; border-radius: 3px; }
+.mk { font-size: 2px; color: #fff; line-height: 0; }
+
+/* ---------- cover ---------- */
+.cover { page: cover; position: relative; width: 210mm; height: 297mm; background: var(--dark); color: #eaefe8; overflow: hidden; }
+.cover .hero { position: absolute; top: 0; left: 0; width: 210mm; height: 150mm; object-fit: cover; }
+.cover .fade { position: absolute; top: 0; left: 0; width: 210mm; height: 152mm; background: linear-gradient(to bottom, rgba(19,35,31,0.05) 0%, rgba(19,35,31,0.25) 55%, rgba(19,35,31,1) 100%); }
+.cover .tag { position: absolute; top: 14mm; right: 18mm; background: rgba(19,35,31,0.78); color: #eaefe8; font-size: 8.5pt; padding: 3pt 10pt; border-radius: 20pt; letter-spacing: 0.2pt; }
+.cover .body { position: absolute; top: 132mm; right: 18mm; left: 18mm; }
+.cover .kicker { color: var(--accent-soft); font-weight: 600; font-size: 10.5pt; margin-bottom: 4mm; }
+.cover h1.title { font-family: 'Cairo', sans-serif; font-size: 31pt; line-height: 1.3; font-weight: 800; margin: 0 0 3mm; color: #f4f1e8; }
+.cover .sub { font-size: 12pt; color: #afc1ba; margin-bottom: 2mm; }
+.cover .sub-en { font-size: 10pt; color: #8fa49c; direction: ltr; text-align: right; margin-bottom: 9mm; }
+.cover .bar { width: 26mm; height: 2.2pt; background: var(--accent); margin-bottom: 7mm; }
+.cover .meta { display: grid; grid-template-columns: 1fr 1fr; gap: 6mm 10mm; }
+.cover .meta .lbl { color: var(--accent-soft); font-size: 8.5pt; font-weight: 600; margin-bottom: 1mm; }
+.cover .meta .val { font-size: 10.2pt; color: #eaefe8; line-height: 1.7; }
+.cover .foot { position: absolute; bottom: 13mm; right: 18mm; left: 18mm; display: flex; justify-content: space-between; font-size: 8.5pt; color: #8fa49c; border-top: 0.6pt solid #2d4840; padding-top: 4mm; }
+
+/* ---------- front matter ---------- */
+.front { break-before: page; }
+.front h1.plain { font-family: 'Cairo', sans-serif; font-size: 18pt; color: var(--deep); margin: 0 0 6mm; padding-bottom: 2.5mm; border-bottom: 1.2pt solid var(--accent); display: inline-block; }
+.abstract-en { direction: ltr; text-align: justify; font-size: 9.4pt; line-height: 1.65; color: #34433e; margin-top: 4mm; }
+.abstract-en h2 { font-family: 'IBM Plex Sans Arabic'; font-size: 12pt; color: var(--deep); margin: 0 0 2mm; }
+.kw { font-size: 9pt; color: var(--soft); margin-top: 2mm; }
+.kw b { color: var(--deep); }
+.stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 3.5mm; margin: 6mm 0 7mm; }
+.stat { background: var(--paper); border-radius: 6pt; padding: 3.5mm 4mm; border-top: 2.2pt solid var(--deep); }
+.stat.hot { border-top-color: var(--accent); }
+.stat .n { font-family: 'Cairo'; font-size: 17pt; font-weight: 800; color: var(--deep); line-height: 1.2; direction: ltr; text-align: right; }
+.stat.hot .n { color: var(--accent); }
+.stat .t { font-size: 8.4pt; color: var(--soft); line-height: 1.5; margin-top: 1mm; }
+
+.toc-row { display: flex; align-items: baseline; gap: 2.5mm; color: var(--ink); text-decoration: none; line-height: 1.45; padding: 0.75mm 0; }
+.toc-row.h1 { font-weight: 600; font-size: 10.6pt; margin-top: 1.8mm; color: var(--deep); }
+.toc-row.h2 { font-size: 9.4pt; padding-right: 9mm; color: #34433e; }
+.toc-row.lf { font-size: 9pt; color: #34433e; }
+.toc-row .tn { min-width: 7mm; color: var(--accent); font-weight: 600; }
+.toc-row.lf .tn { min-width: 17mm; color: var(--deep); }
+.toc-row .dots { flex: 1; border-bottom: 0.8pt dotted #b9b3a5; transform: translateY(-2.2pt); }
+.toc-row .tp { min-width: 6mm; text-align: left; font-variant-numeric: tabular-nums; }
+.lists { display: grid; grid-template-columns: 1fr; gap: 2mm; }
+.lists h2 { font-family: 'Cairo'; font-size: 12.5pt; color: var(--deep); margin: 5mm 0 1.5mm; }
+
+/* ---------- chapters ---------- */
+.chapter { break-before: page; }
+h1.ch { font-family: 'Cairo', sans-serif; font-size: 21pt; font-weight: 800; color: var(--deep); margin: 0 0 7mm; padding-bottom: 3mm; border-bottom: 1.2pt solid var(--line); display: flex; align-items: baseline; gap: 4mm; line-height: 1.3; }
+h1.ch .num { color: var(--accent); font-size: 26pt; font-weight: 800; }
+h1.ch .num:empty { display: none; }
+h2 { font-family: 'Cairo', sans-serif; font-size: 13.2pt; font-weight: 700; color: var(--deep); margin: 7mm 0 2.5mm; break-after: avoid; line-height: 1.45; }
+h2 .num { color: var(--accent); margin-left: 2.5mm; display: inline-block; unicode-bidi: isolate; }
+h3 { font-size: 10.6pt; font-weight: 700; color: var(--ink); margin: 4.5mm 0 1.5mm; break-after: avoid; }
+ul, ol { margin: 0 0 9pt; padding-right: 6mm; }
+li { margin-bottom: 1.4mm; text-align: justify; }
+
+figure { margin: 5mm 0 6mm; break-inside: avoid; }
+figure img { width: 100%; display: block; border-radius: 2pt; }
+figcaption { font-size: 8.7pt; color: var(--soft); line-height: 1.6; margin-top: 2.2mm; text-align: center; }
+figcaption b { color: var(--deep); font-weight: 600; }
+figure.tbl figcaption { margin: 0 0 2mm; text-align: right; }
+figure.narrow img { width: 48%; margin: 0 auto; }
+figure.mid img { width: 86%; margin: 0 auto; }
+
+table { width: 100%; border-collapse: collapse; font-size: 8.9pt; line-height: 1.5; }
+th { background: var(--deep); color: #f4f1e8; font-weight: 600; padding: 2mm 2.4mm; text-align: right; }
+td { padding: 1.7mm 2.4mm; border-bottom: 0.6pt solid var(--line); vertical-align: top; }
+tr:nth-child(even) td { background: #faf8f3; }
+td.n, th.n { text-align: center; font-variant-numeric: tabular-nums; direction: ltr; }
+tr.best td { background: #fbeee7 !important; font-weight: 600; }
+.sw { display: inline-block; width: 8pt; height: 8pt; border-radius: 2pt; margin-left: 4pt; vertical-align: -1pt; }
+
+.callout { background: var(--paper); border-right: 3pt solid var(--accent); padding: 3.5mm 5mm; margin: 4mm 0 6mm; border-radius: 2pt; break-inside: avoid; }
+.callout.green { border-right-color: var(--deep); }
+.callout h4 { margin: 0 0 1.5mm; font-size: 10.2pt; color: var(--deep); }
+.callout p:last-child, .callout ul:last-child { margin-bottom: 0; }
+
+.eq { direction: ltr; text-align: center; font-family: 'Cambria', 'Times New Roman', 'Cambria Math', serif; font-size: 12.5pt; margin: 3mm 0 4mm; line-height: 1.4; break-inside: avoid; }
+.eq i { font-style: italic; }
+.frac { display: inline-flex; flex-direction: column; vertical-align: middle; text-align: center; margin: 0 3pt; }
+.frac > span:first-child { border-bottom: 0.8pt solid var(--ink); padding: 0 3pt 1pt; }
+.frac > span:last-child { padding: 1pt 3pt 0; }
+.eqn { float: left; font-family: 'IBM Plex Sans Arabic'; font-size: 9pt; color: var(--soft); }
+
+pre { direction: ltr; text-align: left; font-family: 'IBM Plex Mono', Consolas, monospace; font-size: 8.2pt; line-height: 1.6; background: #f1ede3; border-radius: 4pt; padding: 3.5mm 4.5mm; margin: 3mm 0 5mm; white-space: pre-wrap; break-inside: avoid; }
+
+/* pipeline diagram */
+.pipe { display: grid; grid-template-columns: repeat(7, 1fr); gap: 0; margin: 2mm 0 0; }
+.pipe .st { position: relative; background: var(--paper); border: 0.8pt solid var(--line); border-radius: 5pt; padding: 3mm 2.2mm; margin: 0 2.6mm; min-height: 37mm; }
+.pipe .st .k { font-family: 'Cairo'; font-weight: 800; color: var(--accent); font-size: 11pt; line-height: 1; }
+.pipe .st .h { font-weight: 700; font-size: 8.8pt; color: var(--deep); margin: 1.5mm 0 1mm; line-height: 1.4; }
+.pipe .st .d { font-size: 7.4pt; color: var(--soft); line-height: 1.5; }
+.pipe .st:not(:last-child)::after { content: "←"; position: absolute; left: -4.6mm; top: 14mm; color: var(--accent); font-size: 11pt; font-weight: 700; }
+.pipe .st.dl { background: #e9efe9; border-color: #b9cdbf; }
+
+/* U-Net diagram */
+.unet { direction: ltr; display: grid; grid-template-columns: 1fr 22mm 1fr; row-gap: 2.2mm; font-size: 8pt; margin: 2mm 6mm 0; }
+.unet .bx { border-radius: 4pt; padding: 1.6mm 2.5mm; text-align: center; line-height: 1.45; }
+.unet .enc { background: #e3ebe7; border: 0.8pt solid #9fb3ad; }
+.unet .dec { background: #f6e3d8; border: 0.8pt solid #e2b49b; }
+.unet .bot { grid-column: 1 / 4; justify-self: center; width: 46%; background: var(--deep); color: #f4f1e8; }
+.unet .sk { align-self: center; text-align: center; color: var(--accent); font-size: 7.4pt; line-height: 1.2; }
+.unet .sk::before { content: ""; display: block; border-top: 1pt dashed var(--accent); margin-bottom: 0.8mm; }
+.unet .io { grid-column: 1 / 4; display: flex; justify-content: space-between; color: var(--soft); font-size: 7.8pt; }
+.unet b { color: var(--deep); }
+
+.two { display: grid; grid-template-columns: 1fr 1fr; gap: 6mm; }
+.refs { font-size: 8.8pt; line-height: 1.6; direction: ltr; text-align: left; padding-left: 7mm; }
+.refs li { margin-bottom: 2.2mm; text-align: left; }
+.small { font-size: 8.8pt; color: var(--soft); }
+</style>
+</head>
+<body>
+
+<!-- =================== COVER =================== -->
+<section class="cover">
+  <img class="hero" src="figures/f00_cover.png" alt="Sentinel-2 true colour image of Baghdad, 2025">
+  <div class="fade"></div>
+  <div class="tag">Sentinel-2 · بغداد · نيسان–حزيران 2025</div>
+  <div class="body">
+    <div class="kicker">التقرير التقني · مشروع 21 · مادة التعلّم العميق</div>
+    <h1 class="title">خريطة تغيّر الغطاء الأرضي بالأقمار الصناعية</h1>
+    <div class="sub">تجزئة دلالية لصور Sentinel-2 بالشبكات العصبية العميقة وكشف التغيّر في حزام بغداد بين 2018 و2025</div>
+    <div class="sub-en">Satellite Land Cover Change Semantic Mapper (Iraq): deep semantic segmentation of Sentinel-2 imagery and change detection in the Baghdad green belt, 2018–2025</div>
+    <div class="bar"></div>
+    <div class="meta">
+      <div>
+        <div class="lbl">إعداد الطلبة</div>
+        <div class="val">أحمد عماد طارق<br>مريم حيدر سالم<br>صهيب حسن علي<br>سرى علي خضير</div>
+      </div>
+      <div>
+        <div class="lbl">الجهة</div>
+        <div class="val">جامعة بغداد<br>كلية الهندسة الخوارزمي<br>قسم هندسة الميكاترونكس<br>المرحلة الرابعة · التعلّم العميق</div>
+      </div>
+    </div>
+  </div>
+  <div class="foot"><span>كانون الأول 2026</span><span class="en">github.com/AhmedITD/landcover-change-iraq</span></div>
+</section>
+
+<!-- =================== ABSTRACT =================== -->
+<section class="front">
+  <h1 class="plain">الملخّص</h1>
+  <p>يقدّم هذا التقرير نظاماً متكاملاً لرسم خرائط الغطاء الأرضي وكشف تغيّره من صور القمر الصناعي Sentinel-2، طُبِّق على حزام بغداد الأخضر (مساحة 1881 كم² تقريباً) بين موسمي ربيع 2018 و2025. يبني النظام لكل سنة صورة مركّبة موسمية خالية من الغيوم بثلاث عشرة قناة (عشر حزم طيفية وثلاثة مؤشرات: NDVI وNDBI وMNDWI)، ويستخرج ملصقات التدريب آلياً من منتج Dynamic World بطريقة تصويت زمني تحتفظ بنحو 80% من البكسلات بثقة لا تقل عن 0.7. صُنِّف كل بكسل إلى أربعة أصناف: مبانٍ، وغطاء نباتي، ومياه، وأرض جرداء.</p>
+  <p>قورنت خمسة نماذج على مجموعة اختبار منفصلة جغرافياً: غابة عشوائية (Random Forest) كخط أساس، وشبكة MLP تعمل على كل بكسل منفرداً، وشبكة U-Net مكتوبة من الصفر، وشبكة U-Net بمشفّر ResNet34 بتهيئة عشوائية وأخرى مدرّبة مسبقاً على ImageNet. حققت U-Net المكتوبة من الصفر أعلى أداء بمتوسط تقاطع على اتحاد (mIoU) قدره 0.916 ودقة كلية 95.8%، مقابل 0.681 لشبكة MLP و0.660 للغابة العشوائية، وهو ما يبيّن أن السياق المكاني هو العامل الحاسم، ولا سيما لصنف المباني الذي ارتفع IoU فيه من 0.29 إلى 0.84.</p>
+  <p>أظهر كشف التغيّر بعد التصنيف، مع اشتراط ثقة لا تقل عن 0.6 في السنتين، أن 353.3 كم² (20.7% من المساحة المحلَّلة) تغيّر صنفها، وأن مساحة المباني ازدادت 120.0 كم² (+36.7%) بينما تقلّص الغطاء النباتي 82.2 كم² صافياً (−13.7%). أكبر تحوّل منفرد هو تحوّل الغطاء النباتي إلى مبانٍ بمساحة 98.8 كم²، وهو رقم ثابت عبر ثلاثة نماذج مختلفة (98.8 و98.9 و102.5 كم²). نُشرت النتائج في لوحة عرض تفاعلية على الإنترنت، ويناقش التقرير بوضوح حدود الاعتماد على ملصقات Dynamic World بدلاً من حقيقة أرضية مستقلة.</p>
+  <div class="stats">
+    <div class="stat hot"><div class="n">0.916</div><div class="t">mIoU لأفضل نموذج (U-Net) على بيانات الاختبار</div></div>
+    <div class="stat"><div class="n">98.8 km²</div><div class="t">غطاء نباتي تحوّل إلى مبانٍ بين 2018 و2025</div></div>
+    <div class="stat"><div class="n">+36.7%</div><div class="t">زيادة مساحة المباني (+120.0 كم²)</div></div>
+    <div class="stat"><div class="n">20.7%</div><div class="t">نسبة المساحة المحلَّلة التي تغيّر صنفها</div></div>
+  </div>
+  <p class="kw"><b>الكلمات المفتاحية:</b> Sentinel-2، التجزئة الدلالية، U-Net، التعلّم بالنقل، Dynamic World، كشف التغيّر، الزحف العمراني، بغداد.</p>
+  <div class="abstract-en">
+    <h2>Abstract</h2>
+    <p>This report presents an end-to-end system that maps land cover and its change from Sentinel-2 imagery, applied to the Baghdad green belt (about 1,881 km²) for the spring seasons of 2018 and 2025. Cloud-free seasonal composites with 13 channels (ten spectral bands plus NDVI, NDBI and MNDWI) are built in Google Earth Engine, and training labels are derived automatically from Dynamic World by temporal voting, keeping about 80% of pixels at an agreement of at least 0.7. Five models were compared on a geographically held-out test split: a Random Forest baseline, a per-pixel MLP, a U-Net written from scratch, and a ResNet34 U-Net with random and ImageNet initialisation. The from-scratch U-Net performed best (mIoU 0.916, overall accuracy 95.8%), against 0.681 for the MLP and 0.660 for the Random Forest, showing that spatial context is decisive, especially for the built-up class (IoU 0.29 → 0.84). Post-classification change detection with a confidence of at least 0.6 in both years finds 353.3 km² (20.7%) of change; built-up area grew by 120.0 km² (+36.7%) and vegetation shrank by a net 82.2 km² (−13.7%). The largest single transition, vegetation to built-up (98.8 km²), is stable across three models. Results are served in an online dashboard, and the dependence on Dynamic World labels rather than independent ground truth is discussed.</p>
+  </div>
+</section>
+
+<!-- =================== TOC =================== -->
+<section class="front">
+  <h1 class="plain">المحتويات</h1>
+  <div class="toc"><!--TOC--></div>
+</section>
+<section class="front">
+  <div class="lists">
+    <div><h2>قائمة الأشكال</h2><!--LOF--></div>
+    <div><h2>قائمة الجداول</h2><!--LOT--></div>
+  </div>
+</section>
+
+<!-- =================== 1 INTRODUCTION =================== -->
+<section class="chapter">
+<h1 id="c1" class="ch"><span class="num">01</span>المقدمة</h1>
+
+<h2 id="c1-1"><span class="num">1.1</span>الخلفية والدافع</h2>
+<p>تشهد بغداد منذ أكثر من عقد توسّعاً عمرانياً متسارعاً يمتد في معظمه نحو الأراضي الزراعية والبساتين المحيطة بالمدينة، وهي المنطقة المعروفة بالحزام الأخضر. يؤثر هذا التوسّع في الأمن الغذائي، وفي درجات الحرارة داخل المدينة، وفي موارد المياه، غير أن قياسه بدقة على الأرض مكلف وبطيء، والخرائط الرسمية المحدّثة نادرة. توفّر الأقمار الصناعية بديلاً عملياً: فالقمران Sentinel-2A وSentinel-2B يصوّران كل نقطة على سطح الأرض كل خمسة أيام تقريباً بدقة مكانية تصل إلى 10 أمتار، وصورهما متاحة مجاناً منذ عام 2015 [1].</p>
+<p>تحويل هذه الصور إلى معلومة مفيدة يتطلب خطوتين: تصنيف كل بكسل إلى نوع الغطاء الأرضي الذي يمثّله (تجزئة دلالية)، ثم مقارنة التصنيف بين تاريخين لمعرفة ما تغيّر وأين. أصبحت الشبكات العصبية التلافيفية، وبخاصة معمارية U-Net [10]، الأداة المعيارية للتجزئة الدلالية لأنها تستفيد من السياق المكاني المحيط بكل بكسل، وهو ما تعجز عنه الطرق التقليدية التي تصنّف البكسل بناءً على قيمه الطيفية وحدها.</p>
+
+<h2 id="c1-2"><span class="num">1.2</span>المشكلة</h2>
+<p>يواجه بناء نموذج تعلّم عميق لهذه المهمة في العراق ثلاث عقبات رئيسية: أولاً، غياب بيانات تدريب مُعلَّمة يدوياً للمنطقة؛ ثانياً، صعوبة التمييز طيفياً بين المباني والأرض الجرداء في البيئة الجافة، إذ تتقارب انعكاسيتهما في كثير من الحزم؛ وثالثاً، ضرورة أن تكون الخرائط في السنتين متّسقة بما يكفي لكي يعكس الفرق بينهما تغيّراً حقيقياً لا خطأً في التصنيف. يعالج هذا المشروع العقبة الأولى باستخراج الملصقات آلياً من منتج Dynamic World [2]، والثانية بالسياق المكاني الذي توفّره U-Net مع مؤشرات طيفية مختارة، والثالثة بتوحيد الموسم والمعالجة بين السنتين واشتراط حدٍّ أدنى من ثقة النموذج قبل عدّ أي بكسل متغيّراً.</p>
+
+<h2 id="c1-3"><span class="num">1.3</span>الأهداف</h2>
+<ol>
+  <li>بناء خط معالجة قابل لإعادة الإنتاج يبدأ من صور Sentinel-2 الخام في Google Earth Engine [5] وينتهي بخرائط تصنيف وتغيّر بصيغة GeoTIFF.</li>
+  <li>تدريب ومقارنة مجموعة نماذج متدرّجة التعقيد، من غابة عشوائية إلى U-Net بمشفّر مدرّب مسبقاً، على مجموعة اختبار منفصلة جغرافياً.</li>
+  <li>قياس التغيّر في الغطاء الأرضي لحزام بغداد بين 2018 و2025 بالكيلومتر المربع، وتحديد أهم التحوّلات بين الأصناف.</li>
+  <li>تقديم النتائج في لوحة عرض تفاعلية متاحة على الإنترنت تتيح المقارنة والاستكشاف والتصدير.</li>
+</ol>
+
+<h2 id="c1-4"><span class="num">1.4</span>المساهمات</h2>
+<ul>
+  <li><b>ملصقات بالتصويت الزمني:</b> بدلاً من متوسط احتمالات Dynamic World، الذي أبقى 17% فقط من البكسلات بثقة كافية، يصوّت كل مشهد في الموسم لصنف واحد ويُعتمد الصنف الأكثر أصواتاً، فترتفع النسبة المحتفظ بها إلى نحو 80%.</li>
+  <li><b>مقارنة منهجية:</b> تعزل المقارنات أثر السياق المكاني (MLP مقابل U-Net)، وأثر حجم المشفّر، وأثر التدريب المسبق (ResNet34 بتهيئة عشوائية مقابل ImageNet).</li>
+  <li><b>كشف تغيّر حذر:</b> لا يُعدّ البكسل متغيّراً إلا إذا تجاوزت ثقة النموذج 0.6 في السنتين، ويُختبر ثبات النتيجة عبر ثلاثة نماذج مستقلة.</li>
+  <li><b>نظام قابل للاستخدام:</b> الشيفرة كاملة على GitHub، ولوحة العرض منشورة على Railway وتُحدَّث تلقائياً.</li>
+</ul>
+
+<h2 id="c1-5"><span class="num">1.5</span>نظرة عامة على المنهجية</h2>
+<p>يلخّص الشكل 1 مراحل النظام السبع. تُنفَّذ المرحلة الأولى سحابياً في Google Earth Engine، وتُنفَّذ بقية المراحل محلياً بلغة Python ومكتبة PyTorch [16]، وكل إعداد (المنطقة، والسنوات، والموسم، والأصناف، ومعاملات التدريب) مخزّن في ملف إعدادات واحد هو <code>configs/config.yaml</code>.</p>
+<figure>
+  <div class="pipe">
+    <div class="st"><div class="k">1</div><div class="h">Earth Engine</div><div class="d">صورة مركّبة موسمية بـ 13 قناة وملصقات Dynamic World بالتصويت</div></div>
+    <div class="st"><div class="k">2</div><div class="h">التقطيع والتقسيم</div><div class="d">رقع 256×256 وتقسيم جغرافي بكتل 10 كم</div></div>
+    <div class="st"><div class="k">3</div><div class="h">التدريب</div><div class="d">خمسة نماذج: RF وMLP وثلاث U-Net</div></div>
+    <div class="st"><div class="k">4</div><div class="h">التقييم</div><div class="d">IoU وF1 ومصفوفة الالتباس على رقع الاختبار</div></div>
+    <div class="st"><div class="k">5</div><div class="h">التصنيف الكامل</div><div class="d">نوافذ متداخلة وخريطة ثقة لكل سنة</div></div>
+    <div class="st"><div class="k">6</div><div class="h">كشف التغيّر</div><div class="d">مصفوفة التحوّل والمساحات بالكم²</div></div>
+    <div class="st dl"><div class="k">7</div><div class="h">لوحة العرض</div><div class="d">Streamlit على Railway مع تصدير GeoTIFF وPDF</div></div>
+  </div>
+  <figcaption id="fig1"><b>الشكل 1:</b> مراحل خط المعالجة من الصورة الخام إلى لوحة العرض.</figcaption>
+</figure>
+
+<h2 id="c1-6"><span class="num">1.6</span>هيكل التقرير</h2>
+<p>يعرض الفصل الثاني الخلفية النظرية، ويصف الفصل الثالث منطقة الدراسة والبيانات وطريقة استخراج الملصقات، والفصل الرابع إعداد بيانات التدريب. يفصّل الفصل الخامس النماذج وإعدادات التدريب، والسادس مقاييس التقييم. يعرض الفصل السابع نتائج التصنيف ويناقشها، والثامن نتائج كشف التغيّر. يصف الفصل التاسع النظام البرمجي ولوحة العرض، ويناقش العاشر القيود ومصادر الخطأ، ويختم الحادي عشر بالخلاصة والأعمال المستقبلية.</p>
+</section>
+
+<!-- =================== 2 BACKGROUND =================== -->
+<section class="chapter">
+<h1 id="c2" class="ch"><span class="num">02</span>الخلفية النظرية</h1>
+
+<h2 id="c2-1"><span class="num">2.1</span>القمر الصناعي Sentinel-2</h2>
+<p>Sentinel-2 مهمة رصد بصري تابعة لبرنامج Copernicus الأوروبي، تتألف من قمرين يحمل كل منهما جهاز تصوير متعدد الأطياف (MSI) بثلاث عشرة حزمة تمتد من الضوء المرئي إلى الأشعة تحت الحمراء قصيرة الموجة [1]. أربع حزم بدقة 10 أمتار (الأزرق والأخضر والأحمر وتحت الحمراء القريبة)، وست بدقة 20 متراً (حزم الحافة الحمراء وتحت الحمراء القصيرة)، وثلاث بدقة 60 متراً مخصّصة للغلاف الجوي. تتوفر البيانات بمستويين: L1C (انعكاسية أعلى الغلاف الجوي) وL2A (انعكاسية سطحية بعد التصحيح الجوي).</p>
+
+<h2 id="c2-2"><span class="num">2.2</span>المؤشرات الطيفية</h2>
+<p>المؤشر الطيفي نسبة مطبّعة بين حزمتين تُبرز خاصية فيزيائية معيّنة وتقلّل أثر الإضاءة. استُخدمت ثلاثة مؤشرات:</p>
+<div class="eq"><i>NDVI</i> = <span class="frac"><span><i>B8</i> − <i>B4</i></span><span><i>B8</i> + <i>B4</i></span></span>&nbsp;&nbsp;&nbsp;&nbsp;
+<i>NDBI</i> = <span class="frac"><span><i>B11</i> − <i>B8</i></span><span><i>B11</i> + <i>B8</i></span></span>&nbsp;&nbsp;&nbsp;&nbsp;
+<i>MNDWI</i> = <span class="frac"><span><i>B3</i> − <i>B11</i></span><span><i>B3</i> + <i>B11</i></span></span><span class="eqn">(1)</span></div>
+<p>يقيس NDVI [6] كثافة الغطاء النباتي لأن النبات يمتص الأحمر بقوة ويعكس تحت الحمراء القريبة، ويُبرز NDBI [7] الأسطح المبنية التي تعكس تحت الحمراء القصيرة أكثر من القريبة، أما MNDWI [8] فيفصل المسطحات المائية المفتوحة لأن الماء يمتص تحت الحمراء القصيرة تقريباً بالكامل. يُعدّ MNDWI إضافة على الخطة الأصلية للمشروع، وأُضيف لأنه يفصل الماء عن النبات المغمور والظلال أفضل من NDWI التقليدي.</p>
+
+<h2 id="c2-3"><span class="num">2.3</span>التجزئة الدلالية والشبكات التلافيفية</h2>
+<p>التجزئة الدلالية (Semantic Segmentation) مهمة تعيين صنف لكل بكسل في الصورة، بخلاف تصنيف الصورة الذي يعطي صنفاً واحداً للصورة كلها. الطرق التقليدية في الاستشعار عن بعد، كالغابة العشوائية [9]، تعامل كل بكسل كعيّنة مستقلة بمتجه من القيم الطيفية، فتتجاهل شكل الأجسام ونسيجها وجيرانها. أما الشبكة التلافيفية (CNN) فتطبّق مرشحات صغيرة (مثل 3×3) تنزلق على الصورة، وتتراكم الطبقات لتلتقط أنماطاً تزداد اتساعاً وتجريداً: حواف، ثم أنسجة، ثم أشكال كالشوارع والمباني والحقول.</p>
+
+<h2 id="c2-4"><span class="num">2.4</span>معمارية U-Net</h2>
+<p>اقترحت Ronneberger وزملاؤها U-Net عام 2015 لتجزئة الصور الطبية [10]، وأصبحت منذئذٍ المعمارية الأكثر استخداماً في تجزئة الصور الفضائية. تتكون من مسارين متناظرين: مشفّر (Encoder) يقلّص الأبعاد المكانية تدريجياً ويضاعف عدد القنوات ليلتقط السياق، ومفكّك (Decoder) يعيد بناء الدقة المكانية. السمة الحاسمة هي وصلات التخطي (Skip Connections) التي تنقل خرائط السمات عالية الدقة من كل مستوى في المشفّر إلى المستوى المقابل في المفكّك، فتجمع الشبكة بين «ماذا» (من الطبقات العميقة) و«أين» (من الطبقات الضحلة)، وهو ما يحافظ على الحدود الدقيقة كحواف الطرق والمباني الصغيرة.</p>
+
+<h2 id="c2-5"><span class="num">2.5</span>التعلّم بالنقل والمشفّر المدرّب مسبقاً</h2>
+<p>التعلّم بالنقل (Transfer Learning) استخدام أوزان شبكة دُرّبت على مجموعة بيانات كبيرة كنقطة بداية لمهمة أخرى. الشائع استخدام شبكة ResNet [11] مدرّبة على ImageNet [19] كمشفّر لـ U-Net. تكمن الفائدة المتوقعة في أن الطبقات الأولى تتعلم سمات عامة (حواف وأنسجة) تنتقل بين المجالات، فيتقارب التدريب أسرع ويحتاج بيانات أقل. لكن صور ImageNet ثلاثية القنوات (RGB) ومن مشاهد أرضية، بينما صورنا ثلاث عشرة قناة ومن منظور علوي، وهذا الفرق في المجال (Domain Gap) يجعل الفائدة غير مضمونة، وهو ما يختبره المشروع تجريبياً.</p>
+
+<h2 id="c2-6"><span class="num">2.6</span>كشف التغيّر بعد التصنيف</h2>
+<p>من أبسط طرق كشف التغيّر وأوضحها تفسيراً طريقة المقارنة بعد التصنيف (Post-Classification Comparison) [17]: تُصنَّف صورة كل تاريخ بشكل مستقل، ثم يُقارَن الصنفان بكسلاً ببكسل. ميزتها أنها تعطي مباشرةً «من أي صنف إلى أي صنف» (مصفوفة التحوّل)، وعيبها أن أخطاء الخريطتين تتراكم: إذا كانت دقة كل خريطة 90% وكانت الأخطاء مستقلة، فإن نحو 81% فقط من البكسلات تكون صحيحة في الخريطتين معاً. لهذا يشترط المشروع حداً أدنى من الثقة في السنتين قبل عدّ أي بكسل متغيّراً.</p>
+</section>
+
+<!-- =================== 3 DATA =================== -->
+<section class="chapter">
+<h1 id="c3" class="ch"><span class="num">03</span>منطقة الدراسة والبيانات</h1>
+
+<h2 id="c3-1"><span class="num">3.1</span>منطقة الدراسة</h2>
+<p>منطقة الدراسة مستطيل يحيط بمدينة بغداد وحزامها الأخضر، يمتد بين خطَّي الطول 44.15° و44.60° شرقاً ودائرتَي العرض 33.10° و33.50° شمالاً. أُسقطت البيانات على نظام الإحداثيات UTM للنطاق 38 شمالاً (<span class="en">EPSG:32638</span>) بدقة 10 أمتار، فكانت أبعاد الشبكة النقطية 4217 × 4461 بكسلاً، أي نحو 18.8 مليون بكسل بمساحة 1881.2 كم². تضم المنطقة مركز المدينة على ضفّتي دجلة، والأحياء السكنية الكثيفة، والبساتين والأراضي الزراعية في الأطراف، ومساحات واسعة من الأراضي الجرداء شرق المدينة وغربها (الشكل 2).</p>
+<figure>
+  <img src="figures/f01_true_colour.png" alt="">
+  <figcaption id="fig2"><b>الشكل 2:</b> الصورتان المركّبتان بالألوان الحقيقية (B4، B3، B2) لموسم نيسان–حزيران في 2018 و2025.</figcaption>
+</figure>
+
+<h2 id="c3-2"><span class="num">3.2</span>صور Sentinel-2 ومعالجتها</h2>
+<p>استُخدمت مجموعة <code>COPERNICUS/S2_HARMONIZED</code> بمستوى L1C بدلاً من L2A، لسببين: الأول أن منتج L2A لا يغطي العالم قبل كانون الأول 2018، فكانت صورة 2018 ستبقى ناقصة؛ والثاني أن Dynamic World نفسه، وهو مصدر الملصقات، محسوب من L1C، فيبقى المُدخل والملصق متّسقين. ولأن الصور المركّبة تُقارَن بين سنتين في الموسم نفسه، فإن غياب التصحيح الجوي أقل أثراً مما يكون في المقارنة بين مواسم مختلفة.</p>
+<h3>إزالة الغيوم والتركيب الموسمي</h3>
+<p>لكل سنة اختيرت كل المشاهد بين 1 نيسان و30 حزيران، وهو موسم ثابت في السنتين حتى لا يُحسب الفرق الموسمي تغيّراً. استُبعدت المشاهد التي تزيد نسبة غيومها على 60%، ثم قُنِّع كل بكسل غائم باستخدام منتج Cloud Score+ [4]، الذي يعطي لكل بكسل درجة «وضوح» بين 0 و1، واحتُفظ بالبكسلات التي تبلغ درجتها <span class="en">cs_cdf ≥ 0.6</span>. أخيراً حُسب الوسيط (Median) لكل بكسل عبر المشاهد المتبقية، والوسيط أمتن من المتوسط تجاه الغيوم والظلال التي يفوتها القناع.</p>
+<figure class="tbl">
+  <figcaption id="tab1"><b>الجدول 1:</b> القنوات الثلاث عشرة المستخدمة مُدخلاً للنماذج.</figcaption>
+  <table>
+    <tr><th>القناة</th><th class="n">الطول الموجي (nm)</th><th class="n">الدقة الأصلية</th><th>الدور</th></tr>
+    <tr><td>B2 · أزرق</td><td class="n">490</td><td class="n">10 m</td><td>الماء والمباني والألوان الحقيقية</td></tr>
+    <tr><td>B3 · أخضر</td><td class="n">560</td><td class="n">10 m</td><td>النبات والماء، ويدخل في MNDWI</td></tr>
+    <tr><td>B4 · أحمر</td><td class="n">665</td><td class="n">10 m</td><td>امتصاص الكلوروفيل، ويدخل في NDVI</td></tr>
+    <tr><td>B5، B6، B7 · الحافة الحمراء</td><td class="n">705 / 740 / 783</td><td class="n">20 m</td><td>حالة النبات وكثافته</td></tr>
+    <tr><td>B8 · تحت الحمراء القريبة</td><td class="n">842</td><td class="n">10 m</td><td>الكتلة الحيوية، ويدخل في NDVI وNDBI</td></tr>
+    <tr><td>B8A · تحت الحمراء القريبة الضيقة</td><td class="n">865</td><td class="n">20 m</td><td>النبات وبخار الماء</td></tr>
+    <tr><td>B11، B12 · تحت الحمراء القصيرة</td><td class="n">1610 / 2190</td><td class="n">20 m</td><td>رطوبة التربة والمباني والمعادن</td></tr>
+    <tr><td>NDVI، NDBI، MNDWI</td><td class="n">—</td><td class="n">10 m</td><td>مؤشرات مشتقة، المعادلة (1)</td></tr>
+  </table>
+</figure>
+<p>أُعيد تمثيل حزم 20 متراً إلى 10 أمتار عند التصدير، وخُزّنت المؤشرات كأعداد صحيحة بعد ضربها في 10000 لتوحيد نوع البيانات (<code>int16</code>) وتقليل حجم الملفات، فبلغ حجم الصورة المركّبة لكل سنة نحو 700 ميغابايت.</p>
+
+<h2 id="c3-3"><span class="num">3.3</span>ملصقات التدريب من Dynamic World</h2>
+<p>Dynamic World [2] منتج عالمي من Google ومعهد World Resources، يعطي لكل مشهد Sentinel-2 احتمالات تسعة أصناف للغطاء الأرضي بدقة 10 أمتار، وقد أُنتج بشبكة عصبية دُرّبت على عيّنات مُعلَّمة يدوياً. لا يُستخدم هنا كحقيقة أرضية، بل كمعلّم آلي يوفّر ملايين الملصقات التي يستحيل رسمها يدوياً في إطار مشروع دراسي.</p>
+<h3>التصويت الزمني</h3>
+<p>الطريقة البديهية هي متوسط الاحتمالات عبر الموسم ثم اختيار الصنف الأعلى، لكنها عند التجربة أبقت 17% فقط من البكسلات باحتمال لا يقل عن 0.6، لأن احتمالات Dynamic World في المناطق المختلطة نادراً ما تكون حاسمة. لذلك اعتُمدت طريقة التصويت: لكل مشهد <i>t</i> وبكسل <i>x</i> تُجمع احتمالات أصناف Dynamic World المنتمية إلى كل صنف من أصنافنا، ثم يصوّت المشهد للصنف الأعلى:</p>
+<div class="eq"><i>v<sub>t</sub></i>(<i>x</i>) = argmax<sub><i>c</i></sub> &nbsp;Σ<sub><i>k</i> ∈ <i>c</i></sub> <i>P<sub>t,k</sub></i>(<i>x</i>)&nbsp;&nbsp;&nbsp;&nbsp;
+<i>y</i>(<i>x</i>) = mode<sub><i>t</i></sub> <i>v<sub>t</sub></i>(<i>x</i>)&nbsp;&nbsp;&nbsp;&nbsp;
+<i>a</i>(<i>x</i>) = <span class="frac"><span>1</span><span><i>T</i></span></span> Σ<sub><i>t</i></sub> 𝟙[<i>v<sub>t</sub></i>(<i>x</i>) = <i>y</i>(<i>x</i>)]<span class="eqn">(2)</span></div>
+<p>الملصق <i>y</i> هو الصنف الأكثر أصواتاً، والاتفاق <i>a</i> هو نسبة المشاهد التي صوّتت له. تُهمَل البكسلات التي يقل اتفاقها عن 0.7 بإعطائها القيمة 255 التي تتجاهلها دالة الخسارة. بهذه الطريقة بقي 79.3% من بكسلات 2018 و80.2% من بكسلات 2025، وهي قفزة كبيرة عن 17% مع ملصقات أكثر ثباتاً لأنها تعكس ما يتكرر عبر الموسم كله (الشكل 3).</p>
+<figure>
+  <img src="figures/f02_labels.png" alt="">
+  <figcaption id="fig3"><b>الشكل 3:</b> ملصقات التدريب الناتجة من التصويت الزمني. البكسلات البيضاء أُهملت لأن اتفاق المشاهد عليها أقل من 0.7.</figcaption>
+</figure>
+
+<h2 id="c3-4"><span class="num">3.4</span>الأصناف ودمجها</h2>
+<p>بدأ المشروع بستة أصناف: مبانٍ، ومحاصيل، وأشجار وبساتين، ومياه، وأرض جرداء، وقصب. غير أن فحص الملصقات كشف أن Dynamic World يصنّف 0.1% فقط من بكسلات منطقة الدراسة أشجاراً، بينما يصنّف منتج ESA WorldCover [3] نحو 17% منها أشجاراً، ولم يصنّف أي بكسل قصباً. معنى ذلك أن بساتين النخيل والفاكهة المحيطة ببغداد تُصنَّف في Dynamic World محاصيلَ أو أعشاباً، فلن يتعلّم أي نموذج صنفاً غائباً عن ملصقاته. لذلك دُمجت المحاصيل والأشجار والقصب في صنف واحد هو الغطاء النباتي، وصار عدد الأصناف أربعة (الجدول 2). يمكن فصل القصب مجدداً من ملف الإعدادات عند تطبيق النظام على منطقة الأهوار.</p>
+<figure class="tbl">
+  <figcaption id="tab2"><b>الجدول 2:</b> الأصناف النهائية وأصناف Dynamic World المكوّنة لكل منها.</figcaption>
+  <table>
+    <tr><th>الصنف</th><th>الاسم في الشيفرة</th><th>أصناف Dynamic World المدمجة</th><th class="n">نسبته في ملصقات 2018 / 2025</th></tr>
+    <tr><td><span class="sw" style="background:var(--built)"></span>مبانٍ</td><td><code>built</code></td><td>built</td><td class="n">18.1% / 26.3%</td></tr>
+    <tr><td><span class="sw" style="background:var(--veg)"></span>غطاء نباتي</td><td><code>vegetation</code></td><td>crops، grass، trees، flooded_vegetation</td><td class="n">37.9% / 31.9%</td></tr>
+    <tr><td><span class="sw" style="background:var(--water)"></span>مياه</td><td><code>water</code></td><td>water</td><td class="n">2.7% / 1.9%</td></tr>
+    <tr><td><span class="sw" style="background:var(--bare)"></span>أرض جرداء</td><td><code>bare</code></td><td>bare، shrub_and_scrub</td><td class="n">41.2% / 39.9%</td></tr>
+  </table>
+</figure>
+<p>النسب في الجدول محسوبة من البكسلات المحتفظ بها فقط. وُضع صنف الشجيرات (<span class="en">shrub_and_scrub</span>) مع الأرض الجرداء لأن الشجيرات المتناثرة في البيئة الجافة أقرب طيفياً إلى التربة العارية منها إلى الزراعة، وهو قرار قابل للتغيير من ملف الإعدادات.</p>
+</section>
+
+<!-- =================== 4 DATASET =================== -->
+<section class="chapter">
+<h1 id="c4" class="ch"><span class="num">04</span>إعداد بيانات التدريب</h1>
+
+<h2 id="c4-1"><span class="num">4.1</span>التقطيع إلى رقع</h2>
+<p>لا يمكن إدخال صورة بحجم 4217 × 4461 بكسلاً إلى الشبكة دفعة واحدة، لذلك قُطّعت الصورة المركّبة والملصقات إلى رقع (Patches) بحجم 256 × 256 بكسلاً (2.56 × 2.56 كم) دون تداخل. احتُفظ بالرقعة إذا كانت 50% على الأقل من بكسلاتها ذات ملصق صالح، فنتجت 542 رقعة من السنتين معاً، خُزّنت كل منها بصيغة <code>.npz</code> تضم مصفوفة المُدخل (13 × 256 × 256) ومصفوفة الملصقات.</p>
+
+<h2 id="c4-2"><span class="num">4.2</span>التقسيم الجغرافي</h2>
+<p>لو وُزّعت الرقع عشوائياً بين التدريب والاختبار لوقعت رقعتان متجاورتان، متشابهتان إلى حد كبير، إحداهما في التدريب والأخرى في الاختبار، فتبدو الدقة أعلى من حقيقتها (تسرّب مكاني). لتجنّب ذلك قُسّمت المنطقة إلى كتل بحجم 1024 × 1024 بكسلاً (نحو 10 × 10 كم)، ووُزّعت الكتل كاملةً بنسبة 70/15/15 على التدريب والتحقق والاختبار، فتنتمي كل رقع الكتلة الواحدة إلى المجموعة نفسها. كما يُستخدم التقسيم نفسه للسنتين، فلا يرى النموذج موقع الاختبار في أي سنة أثناء التدريب.</p>
+<figure class="tbl">
+  <figcaption id="tab3"><b>الجدول 3:</b> عدد الرقع والبكسلات المُعلَّمة في كل مجموعة.</figcaption>
+  <table>
+    <tr><th>المجموعة</th><th class="n">رقع 2018</th><th class="n">رقع 2025</th><th class="n">المجموع</th><th class="n">البكسلات المُعلَّمة</th><th>الاستخدام</th></tr>
+    <tr><td>التدريب (Train)</td><td class="n">203</td><td class="n">204</td><td class="n">407</td><td class="n">21.2 M</td><td>تحديث الأوزان وحساب إحصاءات التطبيع</td></tr>
+    <tr><td>التحقق (Validation)</td><td class="n">31</td><td class="n">32</td><td class="n">63</td><td class="n">3.1 M</td><td>اختيار أفضل حقبة (Epoch)</td></tr>
+    <tr><td>الاختبار (Test)</td><td class="n">36</td><td class="n">36</td><td class="n">72</td><td class="n">3.9 M</td><td>التقييم النهائي فقط</td></tr>
+  </table>
+</figure>
+
+<h2 id="c4-3"><span class="num">4.3</span>توزيع الأصناف</h2>
+<p>الأصناف غير متوازنة بوضوح (الشكل 4): المياه لا تتجاوز 2–3% من البكسلات، بينما تشكّل الأرض الجرداء نحو 40%. ويختلف التوزيع بين المجموعات لأن التقسيم جغرافي، فمجموعة الاختبار مثلاً أغنى بالغطاء النباتي (55%) من مجموعة التدريب (31%). لهذا السبب لا تكفي الدقة الكلية لتقييم النماذج، وأُضيف مكوّن Dice إلى دالة الخسارة (القسم 5.5) لكي لا تُهمَل الأصناف النادرة.</p>
+<figure>
+  <img src="figures/f03_class_distribution.png" alt="">
+  <figcaption id="fig4"><b>الشكل 4:</b> نسبة كل صنف من البكسلات المُعلَّمة في مجموعات التدريب والتحقق والاختبار.</figcaption>
+</figure>
+
+<h2 id="c4-4"><span class="num">4.4</span>التطبيع والتوسيع</h2>
+<p>طُبّعت كل قناة بطرح متوسطها وقسمتها على انحرافها المعياري (Z-score)، وحُسبت الإحصاءات من بكسلات التدريب فقط (20.95 مليون بكسل) لتجنّب تسرّب معلومات الاختبار. البكسلات الخالية من البيانات (كل قنواتها صفر) تُعطى القيمة صفراً بعد التطبيع، ويُحوَّل ملصقها إلى 255 فتتجاهله الخسارة.</p>
+<p>أثناء التدريب تُطبَّق زيادة بيانات (Augmentation) عشوائية على كل رقعة: تدوير بمضاعفات 90° وقلب أفقي باحتمال 0.5، أي ثمانية اتجاهات ممكنة. هذا التوسيع مناسب للصور الفضائية تحديداً لأنها، بخلاف الصور الأرضية، لا تملك اتجاهاً «للأعلى»، فالحقل يبقى حقلاً مهما دار. لا يُطبَّق التوسيع على بيانات التحقق والاختبار.</p>
+</section>
+
+<!-- =================== 5 MODELS =================== -->
+<section class="chapter">
+<h1 id="c5" class="ch"><span class="num">05</span>النماذج وإعدادات التدريب</h1>
+<p>صُمّمت النماذج الخمسة لتشكّل سلّماً متدرّجاً، يضيف كل نموذج عنصراً واحداً على سابقه، فيمكن نسبة الفرق في الأداء إلى ذلك العنصر (الجدول 4).</p>
+<figure class="tbl">
+  <figcaption id="tab4"><b>الجدول 4:</b> ملخّص النماذج الخمسة.</figcaption>
+  <table>
+    <tr><th>النموذج</th><th>نوع المُدخل</th><th class="n">عدد المعاملات</th><th class="n">الحقب</th><th class="n">ثانية / حقبة</th><th>ما يختبره</th></tr>
+    <tr><td>Random Forest</td><td>بكسل منفرد</td><td class="n">200 شجرة</td><td class="n">—</td><td class="n">—</td><td>خط الأساس التقليدي</td></tr>
+    <tr><td>MLP لكل بكسل</td><td>بكسل منفرد</td><td class="n">10,308</td><td class="n">25</td><td class="n">≈ 65</td><td>شبكة عصبية بلا سياق مكاني</td></tr>
+    <tr><td>U-Net من الصفر</td><td>رقعة 256²</td><td class="n">7,766,020</td><td class="n">15</td><td class="n">≈ 146</td><td>قيمة السياق المكاني</td></tr>
+    <tr><td>U-Net + ResNet34 (عشوائي)</td><td>رقعة 256²</td><td class="n">24,468,164</td><td class="n">15</td><td class="n">≈ 87</td><td>أثر المشفّر الأعمق</td></tr>
+    <tr><td>U-Net + ResNet34 (ImageNet)</td><td>رقعة 256²</td><td class="n">24,468,164</td><td class="n">15</td><td class="n">≈ 85</td><td>أثر التدريب المسبق</td></tr>
+  </table>
+</figure>
+
+<h2 id="c5-1"><span class="num">5.1</span>الغابة العشوائية (خط الأساس)</h2>
+<p>الغابة العشوائية [9] مجموعة من أشجار القرار، تُدرَّب كل شجرة على عيّنة عشوائية من البيانات وتُختبر عند كل عقدة مجموعة عشوائية من السمات، ثم يُعتمد تصويت الأشجار. استُخدمت 200 شجرة دُرّبت على 20,000 بكسل عشوائي من كل صنف من رقع التدريب (80,000 بكسل متوازن)، وكل بكسل ممثَّل بقيمه في القنوات الثلاث عشرة، وقُيّمت على مليوني بكسل عشوائي من رقع الاختبار. هذه الطريقة هي الأكثر شيوعاً في دراسات الغطاء الأرضي المنشورة، لذا تمثّل مرجعاً مناسباً.</p>
+
+<h2 id="c5-2"><span class="num">5.2</span>شبكة MLP لكل بكسل</h2>
+<p>هي الشبكة نفسها المستخدمة في مختبر تصنيف MNIST: طبقتان مخفيتان بـ 128 و64 خلية مع دالة ReLU و<span class="en">Dropout</span> بنسبة 0.1، ثم طبقة إخراج بأربع خلايا. الفرق الوحيد أنها تُطبَّق على كل بكسل عبر التفاف بحجم 1×1، وهو رياضياً مطابق لطبقة متصلة بالكامل تتشارك أوزانها جميع البكسلات. بهذا ترى الشبكة القيم الطيفية الثلاث عشرة للبكسل وحده دون أي جار، فتكون مقارنتها مع U-Net مقارنة نظيفة لأثر السياق المكاني.</p>
+
+<h2 id="c5-3"><span class="num">5.3</span>U-Net من الصفر</h2>
+<p>كُتبت هذه الشبكة كاملةً بطبقات PyTorch الأساسية التي تناولتها محاضرة الشبكات التلافيفية. يتكوّن كل مستوى من «كتلة التفاف» فيها طبقتا التفاف 3×3 تتبع كلاً منهما طبقة تطبيع الدفعة (BatchNorm) [20] ودالة ReLU. يضم المشفّر أربعة مستويات بعدد قنوات 32 و64 و128 و256، يليها عنق زجاجة بـ 512 قناة، ويقلّص التجميع الأعظمي (Max-Pooling 2×2) الأبعاد إلى النصف بين المستويات. يرفع المفكّك الدقة بالتفاف منقول (Transposed Convolution 2×2)، ثم يدمج الناتج مع خريطة السمات المقابلة من المشفّر عبر وصلة تخطٍّ، وتُنهي طبقة التفاف 1×1 الشبكة بأربع قنوات هي درجات الأصناف (الشكل 5).</p>
+<figure>
+  <div class="unet">
+    <div class="io"><span><b>Input</b> 13 × 256 × 256</span><span><b>Output</b> 4 × 256 × 256 (class scores)</span></div>
+    <div class="bx enc"><b>Enc 1</b> · conv block 13 → 32 · 256²</div><div class="sk">skip 32</div><div class="bx dec"><b>Dec 1</b> · concat 64 → 32 · 256² · 1×1 conv → 4</div>
+    <div class="bx enc"><b>Enc 2</b> · maxpool, 32 → 64 · 128²</div><div class="sk">skip 64</div><div class="bx dec"><b>Dec 2</b> · up 2×2, concat 128 → 64 · 128²</div>
+    <div class="bx enc"><b>Enc 3</b> · maxpool, 64 → 128 · 64²</div><div class="sk">skip 128</div><div class="bx dec"><b>Dec 3</b> · up 2×2, concat 256 → 128 · 64²</div>
+    <div class="bx enc"><b>Enc 4</b> · maxpool, 128 → 256 · 32²</div><div class="sk">skip 256</div><div class="bx dec"><b>Dec 4</b> · up 2×2, concat 512 → 256 · 32²</div>
+    <div class="bx bot"><b style="color:#e9a07c">Bottleneck</b> · maxpool, 256 → 512 · 16²</div>
+  </div>
+  <figcaption id="fig5"><b>الشكل 5:</b> معمارية U-Net المكتوبة من الصفر. كل «conv block» طبقتا التفاف 3×3 مع BatchNorm وReLU، والأرقام عدد القنوات والأبعاد المكانية.</figcaption>
+</figure>
+
+<h2 id="c5-4"><span class="num">5.4</span>U-Net بمشفّر ResNet34</h2>
+<p>استُخدمت مكتبة <span class="en">segmentation_models_pytorch</span> [15] لبناء U-Net مشفّرها شبكة ResNet34 [11]، وهي شبكة بأربعة وثلاثين طبقة تعتمد الوصلات المتبقية (Residual Connections) التي تسمح بتدريب شبكات أعمق دون تلاشي التدرّج. دُرّبت نسختان بالمعمارية نفسها: الأولى بأوزان مدرّبة على ImageNet، والثانية بتهيئة عشوائية. ولأن طبقة الالتفاف الأولى في ResNet مصمّمة لثلاث قنوات، تُكيّف المكتبة أوزانها المدرّبة لتقبل ثلاث عشرة قناة. بالمقارنة بين النسختين يُعزل أثر التدريب المسبق، وبمقارنة النسخة العشوائية مع U-Net من الصفر يُعزل أثر المشفّر الأعمق.</p>
+
+<h2 id="c5-5"><span class="num">5.5</span>دالة الخسارة</h2>
+<p>دالة الخسارة مجموع الإنتروبيا المتقاطعة (Cross-Entropy)، المستخدمة في المختبرات، وخسارة Dice [12]:</p>
+<div class="eq"><i>L</i> = <i>L</i><sub>CE</sub> + <i>λ</i> ( 1 − <span class="frac"><span>1</span><span>|<i>C</i>|</span></span> Σ<sub><i>c</i></sub> <span class="frac"><span>2 Σ<sub><i>i</i></sub> <i>p<sub>ic</sub> y<sub>ic</sub></i> + <i>ε</i></span><span>Σ<sub><i>i</i></sub> <i>p<sub>ic</sub></i> + Σ<sub><i>i</i></sub> <i>y<sub>ic</sub></i> + <i>ε</i></span></span> )<span class="eqn">(3)</span></div>
+<p>حيث <i>p<sub>ic</sub></i> احتمال الصنف <i>c</i> للبكسل <i>i</i> بعد Softmax، و<i>y<sub>ic</sub></i> الملصق بترميز One-hot، و<i>λ</i> = 1، و<i>ε</i> = 1 للاستقرار العددي. تُستثنى البكسلات ذات الملصق 255 من الحدّين، ويُحسب متوسط Dice على الأصناف الموجودة في الدفعة فقط. تعامل الإنتروبيا المتقاطعة كل بكسل بالوزن نفسه، فيطغى الصنف الكبير على الصغير؛ أما Dice فتقيس التداخل لكل صنف على حدة ثم تأخذ المتوسط، فيكون لصنف المياه الصغير وزن مساوٍ لصنف الأرض الجرداء الكبير.</p>
+
+<h2 id="c5-6"><span class="num">5.6</span>إعدادات التدريب</h2>
+<figure class="tbl">
+  <figcaption id="tab5"><b>الجدول 5:</b> المعاملات الفائقة المشتركة بين الشبكات العصبية.</figcaption>
+  <table>
+    <tr><th>المعامل</th><th>القيمة</th><th>الملاحظة</th></tr>
+    <tr><td>المُحسِّن (Optimizer)</td><td>AdamW [13]</td><td>Adam مع اضمحلال أوزان منفصل</td></tr>
+    <tr><td>معدل التعلّم الابتدائي</td><td class="en">1 × 10⁻³</td><td>ينخفض بجدول جيب التمام [14] إلى الصفر في آخر حقبة</td></tr>
+    <tr><td>اضمحلال الأوزان</td><td class="en">1 × 10⁻⁴</td><td>تنظيم ضد فرط التخصيص</td></tr>
+    <tr><td>حجم الدفعة</td><td>8 رقع</td><td>نحو 524 ألف بكسل في الدفعة</td></tr>
+    <tr><td>عدد الحقب</td><td>15 (و25 لشبكة MLP)</td><td>حدّده التدريب على المعالج المركزي، انظر الفصل 10</td></tr>
+    <tr><td>اختيار النموذج</td><td>أعلى mIoU على التحقق</td><td>يُحفظ أفضل نموذج لا آخره</td></tr>
+    <tr><td>البذرة العشوائية</td><td>42</td><td>لإمكانية إعادة الإنتاج</td></tr>
+    <tr><td>العتاد</td><td>معالج مركزي (CPU)</td><td>PyTorch 2، دون GPU</td></tr>
+  </table>
+</figure>
+<p>حلقة التدريب هي الحلقة نفسها التي بُنيت في المختبرات: تصفير التدرّجات، ثم التمرير الأمامي وحساب الخسارة، ثم الانتشار العكسي، ثم خطوة المُحسِّن. بعد كل حقبة يُقيَّم النموذج على مجموعة التحقق ويُحفظ إذا تحسّن mIoU. يتبع معدل التعلّم المعادلة <span class="en"><i>η<sub>t</sub></i> = <i>η</i><sub>0</sub> · ½(1 + cos(π<i>t</i>/<i>T</i>))</span>، فيبدأ كبيراً للاستكشاف ثم يصغر تدريجياً للضبط الدقيق.</p>
+
+<h2 id="c5-7"><span class="num">5.7</span>التصنيف على المشهد الكامل</h2>
+<p>لإنتاج خريطة المنطقة كلها، تُمرَّر نافذة بحجم 256 × 256 على الصورة بخطوة 192 بكسلاً، فتتداخل النوافذ المتجاورة بمقدار 64 بكسلاً. يُحسب لكل بكسل متوسط احتمالات Softmax من كل النوافذ التي تغطيه، ثم يُختار الصنف الأعلى. يزيل هذا التداخل أثر الحواف، لأن الشبكة أقل دقة قرب حدود النافذة حيث ينقصها السياق. وتُحفظ إلى جانب خريطة الأصناف خريطة ثقة تمثّل أعلى احتمال لكل بكسل (من 0 إلى 100)، وتُستخدم لاحقاً في كشف التغيّر.</p>
+</section>
+
+<!-- =================== 6 EVALUATION =================== -->
+<section class="chapter">
+<h1 id="c6" class="ch"><span class="num">06</span>منهجية التقييم</h1>
+<h2 id="c6-1"><span class="num">6.1</span>المقاييس</h2>
+<p>تُحسب كل المقاييس من مصفوفة الالتباس (Confusion Matrix) على بكسلات الاختبار المُعلَّمة، حيث يمثّل الصف الصنف المرجعي والعمود الصنف المتوقَّع. لكل صنف <i>c</i> تُعرَّف الإيجابيات الصحيحة <i>TP</i> والإيجابيات الكاذبة <i>FP</i> والسلبيات الكاذبة <i>FN</i>، ومنها:</p>
+<div class="eq"><i>IoU<sub>c</sub></i> = <span class="frac"><span><i>TP</i></span><span><i>TP</i> + <i>FP</i> + <i>FN</i></span></span>&nbsp;&nbsp;&nbsp;&nbsp;
+<i>F1<sub>c</sub></i> = <span class="frac"><span>2<i>TP</i></span><span>2<i>TP</i> + <i>FP</i> + <i>FN</i></span></span>&nbsp;&nbsp;&nbsp;&nbsp;
+<i>mIoU</i> = <span class="frac"><span>1</span><span>|<i>C</i>|</span></span> Σ<sub><i>c</i></sub> <i>IoU<sub>c</sub></i>&nbsp;&nbsp;&nbsp;&nbsp;
+<i>OA</i> = <span class="frac"><span>Σ<sub><i>c</i></sub> <i>TP<sub>c</sub></i></span><span><i>N</i></span></span><span class="eqn">(4)</span></div>
+<ul>
+  <li><b>التقاطع على الاتحاد (IoU):</b> نسبة التداخل بين ما توقّعه النموذج وما في المرجع لصنف معيّن. هو المقياس الأساسي في التجزئة الدلالية لأنه يعاقب الخطأين معاً: توقّع الصنف حيث لا يوجد، وإغفاله حيث يوجد.</li>
+  <li><b>متوسط IoU (mIoU):</b> المتوسط غير الموزون لـ IoU الأصناف، فيعطي صنف المياه الصغير الوزن نفسه للأرض الجرداء الكبيرة. هو المقياس الذي اختير على أساسه أفضل نموذج.</li>
+  <li><b>الدقة الكلية (OA):</b> نسبة البكسلات المصنّفة صحيحاً. سهلة الفهم لكنها مضلِّلة مع الأصناف غير المتوازنة، فنموذج يتجاهل المياه تماماً قد يحقق دقة كلية عالية.</li>
+  <li><b>الدقة (Precision) والاستدعاء (Recall) وF1:</b> تبيّن نوع الخطأ: Precision منخفض يعني أن النموذج يفرط في توقّع الصنف، وRecall منخفض يعني أنه يغفله.</li>
+</ul>
+
+<h2 id="c6-2"><span class="num">6.2</span>ما الذي يقيسه التقييم فعلاً</h2>
+<div class="callout">
+  <h4>تنبيه منهجي</h4>
+  <p>المرجع في التقييم هو ملصقات Dynamic World على رقع الاختبار، لا حقيقة أرضية مستقلة. لذلك تقيس الأرقام مدى اتفاق النموذج مع Dynamic World في مناطق لم يرها أثناء التدريب، لا دقته المطلقة. إذا أخطأ Dynamic World بشكل منتظم في منطقة ما، فإن النموذج الذي يتعلّم الخطأ نفسه يحصل على درجة عالية. يناقش الفصل 10 هذا القيد بالتفصيل، ويقترح الفصل 11 تقييماً بنقاط مُعلَّمة يدوياً.</p>
+</div>
+</section>
+
+<!-- =================== 7 RESULTS =================== -->
+<section class="chapter">
+<h1 id="c7" class="ch"><span class="num">07</span>نتائج التصنيف</h1>
+
+<h2 id="c7-1"><span class="num">7.1</span>المقارنة العامة</h2>
+<p>يعرض الجدول 6 والشكل 6 أداء النماذج الخمسة على مجموعة الاختبار (72 رقعة، نحو 3.9 مليون بكسل مُعلَّم). تنقسم النماذج بوضوح إلى مجموعتين: النموذجان اللذان يعملان على البكسل المنفرد (mIoU بين 0.66 و0.68)، والشبكات الثلاث التي ترى الرقعة كاملة (mIoU بين 0.88 و0.92). أفضل نموذج هو U-Net المكتوب من الصفر بـ mIoU قدره 0.916 ودقة كلية 95.8%.</p>
+<figure class="tbl">
+  <figcaption id="tab6"><b>الجدول 6:</b> نتائج النماذج على مجموعة الاختبار. أفضل قيمة في كل عمود من الأعمدة الثلاثة الأولى في الصف المظلَّل.</figcaption>
+  <table>
+    <tr><th>النموذج</th><th class="n">mIoU</th><th class="n">OA</th><th class="n">F1 المتوسط</th><th class="n">IoU مبانٍ</th><th class="n">IoU نبات</th><th class="n">IoU مياه</th><th class="n">IoU جرداء</th></tr>
+    <tr><td>Random Forest</td><td class="n">0.660</td><td class="n">0.803</td><td class="n">0.763</td><td class="n">0.252</td><td class="n">0.756</td><td class="n">0.916</td><td class="n">0.715</td></tr>
+    <tr><td>MLP لكل بكسل</td><td class="n">0.681</td><td class="n">0.807</td><td class="n">0.782</td><td class="n">0.286</td><td class="n">0.751</td><td class="n">0.933</td><td class="n">0.754</td></tr>
+    <tr class="best"><td>U-Net من الصفر</td><td class="n">0.916</td><td class="n">0.958</td><td class="n">0.956</td><td class="n">0.840</td><td class="n">0.933</td><td class="n">0.961</td><td class="n">0.932</td></tr>
+    <tr><td>U-Net + ResNet34 (عشوائي)</td><td class="n">0.880</td><td class="n">0.944</td><td class="n">0.934</td><td class="n">0.730</td><td class="n">0.911</td><td class="n">0.944</td><td class="n">0.936</td></tr>
+    <tr><td>U-Net + ResNet34 (ImageNet)</td><td class="n">0.890</td><td class="n">0.948</td><td class="n">0.941</td><td class="n">0.772</td><td class="n">0.916</td><td class="n">0.933</td><td class="n">0.939</td></tr>
+  </table>
+</figure>
+<figure>
+  <img src="figures/f04_model_comparison.png" alt="">
+  <figcaption id="fig6"><b>الشكل 6:</b> mIoU والدقة الكلية للنماذج الخمسة على مجموعة الاختبار. العمود البرتقالي أفضل نموذج.</figcaption>
+</figure>
+
+<h2 id="c7-2"><span class="num">7.2</span>الأداء لكل صنف</h2>
+<p>يكشف الشكل 7 أن الفرق بين المجموعتين يتركّز في صنف المباني: يبلغ IoU المباني 0.25 للغابة العشوائية و0.29 لشبكة MLP، ثم يقفز إلى 0.84 في U-Net. أما المياه فسهلة على كل النماذج (IoU فوق 0.91) لأن بصمتها الطيفية مميّزة جداً، خاصة في MNDWI وتحت الحمراء القصيرة. تفسير ذلك أن البكسل المبني منفرداً قد يشبه طيفياً بكسلاً من أرض جرداء أو حديقة منزلية، لكن الشبكة التلافيفية ترى النمط المحيط به: الشبكة المنتظمة للشوارع، والتجاور الكثيف للأسطح، والظلال، وهي أدلة لا تظهر إلا في السياق.</p>
+<figure>
+  <img src="figures/f05_per_class_iou.png" alt="">
+  <figcaption id="fig7"><b>الشكل 7:</b> IoU لكل صنف ولكل نموذج على مجموعة الاختبار.</figcaption>
+</figure>
+<figure class="tbl">
+  <figcaption id="tab7"><b>الجدول 7:</b> الدقة والاستدعاء وF1 وIoU لكل صنف في أفضل نموذج (U-Net من الصفر).</figcaption>
+  <table>
+    <tr><th>الصنف</th><th class="n">Precision</th><th class="n">Recall</th><th class="n">F1</th><th class="n">IoU</th><th class="n">بكسلات الاختبار</th></tr>
+    <tr><td><span class="sw" style="background:var(--built)"></span>مبانٍ</td><td class="n">0.895</td><td class="n">0.932</td><td class="n">0.913</td><td class="n">0.840</td><td class="n">517,059</td></tr>
+    <tr><td><span class="sw" style="background:var(--veg)"></span>غطاء نباتي</td><td class="n">0.977</td><td class="n">0.954</td><td class="n">0.965</td><td class="n">0.933</td><td class="n">2,153,984</td></tr>
+    <tr><td><span class="sw" style="background:var(--water)"></span>مياه</td><td class="n">0.972</td><td class="n">0.989</td><td class="n">0.980</td><td class="n">0.961</td><td class="n">106,120</td></tr>
+    <tr><td><span class="sw" style="background:var(--bare)"></span>أرض جرداء</td><td class="n">0.953</td><td class="n">0.977</td><td class="n">0.965</td><td class="n">0.932</td><td class="n">1,147,287</td></tr>
+  </table>
+</figure>
+
+<h2 id="c7-3"><span class="num">7.3</span>مصفوفة الالتباس</h2>
+<p>يقارن الشكل 8 مصفوفتَي الالتباس المطبَّعتين على الصفوف لشبكة MLP وU-Net. في MLP يُصنَّف 43.3% من بكسلات المباني غطاءً نباتياً، ويُصنَّف 9.3% من الغطاء النباتي مبانيَ، أي أن الشبكة لا تكاد تميّز الصنفين. في U-Net تصبح نسبة المباني الصحيحة 93.2%، وأكبر خطأين متبقيين هما الغطاء النباتي المصنَّف مبانيَ (2.3%) أو أرضاً جرداء (2.2%)، وكلاهما متوقَّع عند حواف الحقول والأحياء حيث يكون البكسل خليطاً من صنفين.</p>
+<figure>
+  <img src="figures/f06_confusion.png" alt="">
+  <figcaption id="fig8"><b>الشكل 8:</b> مصفوفتا الالتباس (% من كل صف) لشبكة MLP وU-Net. القطر يمثّل الاستدعاء لكل صنف.</figcaption>
+</figure>
+
+<h2 id="c7-4"><span class="num">7.4</span>منحنيات التدريب</h2>
+<p>يبيّن الشكل 9 تطوّر mIoU على مجموعة التحقق خلال التدريب. تستقر شبكة MLP عند نحو 0.68 بعد عشر حقب ولا تتحسن بعدها، وهو سقف يفرضه غياب السياق لا قلة التدريب. أما U-Net بمشفّر ImageNet فتبدأ من 0.84 في الحقبة الأولى مقابل 0.60 للنسخة العشوائية، وهذا هو الأثر الأوضح للتدريب المسبق: تسريع التقارب. منحنيات الخسارة لـ U-Net متقاربة بين التدريب والتحقق حتى النهاية، فلا أثر واضحاً لفرط التخصيص، ويستمر التحسن حتى الحقبة الأخيرة، ما يرجّح أن التدريب لعدد أكبر من الحقب كان سيرفع الأداء أكثر.</p>
+<figure>
+  <img src="figures/f07_training_curves.png" alt="">
+  <figcaption id="fig9"><b>الشكل 9:</b> يمين: mIoU على مجموعة التحقق لكل حقبة. يسار: خسارة التدريب والتحقق لـ U-Net مع جدول معدل التعلّم.</figcaption>
+</figure>
+
+<h2 id="c7-5"><span class="num">7.5</span>أهمية السمات في الغابة العشوائية</h2>
+<p>تعطي الغابة العشوائية مقياساً لأهمية كل سمة (الشكل 10). أهم ثلاث سمات هي B11 (تحت الحمراء القصيرة، 0.119) وMNDWI (0.102) وB12 (0.096)، ما يؤكد أهمية حزم تحت الحمراء القصيرة في البيئة الجافة لفصل التربة والمباني والماء، ويبرّر إضافة MNDWI. اللافت أن NDBI جاء من أقل السمات أهمية (0.055)، وهو متّسق مع ما هو معروف عن ضعف هذا المؤشر في المناطق الجافة حيث تعكس التربة العارية تحت الحمراء القصيرة بقوة مثل المباني.</p>
+<figure class="mid">
+  <img src="figures/f11_feature_importance.png" alt="">
+  <figcaption id="fig10"><b>الشكل 10:</b> أهمية السمات (Gini) في الغابة العشوائية.</figcaption>
+</figure>
+
+<h2 id="c7-6"><span class="num">7.6</span>مناقشة: لماذا تفوّقت U-Net المكتوبة من الصفر؟</h2>
+<p>النتيجة الأبرز أن U-Net البسيطة (7.8 مليون معامل) تفوّقت على U-Net بمشفّر ResNet34 المدرّب على ImageNet (24.5 مليون معامل) بفارق 0.026 في mIoU و0.068 في IoU المباني. نرجّح لذلك ثلاثة أسباب:</p>
+<ol>
+  <li><b>الدقة المكانية في الطبقات الأولى:</b> تقلّص ResNet34 الأبعاد إلى الربع في أول طبقتين (التفاف بخطوة 2 ثم تجميع أعظمي)، بينما تحتفظ U-Net من الصفر بالدقة الكاملة 256 × 256 في مستواها الأول. عند دقة 10 أمتار يكون المبنى الواحد بكسلاً أو بكسلين، فالتفاصيل الدقيقة حاسمة، وهو ما يفسّر أن الفارق الأكبر في صنف المباني.</li>
+  <li><b>فجوة المجال:</b> تعلّمت أوزان ImageNet من صور ملوّنة لأجسام يومية، أما مدخلاتنا فثلاث عشرة قناة أغلبها خارج الطيف المرئي. يتطلّب تكييف الطبقة الأولى لتقبل هذه القنوات تخميناً لأوزان القنوات الإضافية، فيضيع جزء من فائدة التدريب المسبق.</li>
+  <li><b>حجم البيانات ومدة التدريب:</b> مع 407 رقع تدريب و15 حقبة فقط، يكون النموذج الأصغر أسهل في التدريب. ومع ذلك يبقى للتدريب المسبق أثر إيجابي واضح: النسخة المدرّبة على ImageNet أفضل من العشوائية (0.890 مقابل 0.880) وأسرع تقارباً بكثير.</li>
+</ol>
+<div class="callout green">
+  <h4>الخلاصة</h4>
+  <p>السياق المكاني هو العامل الحاسم (+0.235 في mIoU من MLP إلى U-Net)، يليه الحفاظ على الدقة المكانية الكاملة، ثم التدريب المسبق بأثر أصغر (+0.010). عند تساوي الظروف، تكفي U-Net متوسطة الحجم مكتوبة بعناية لهذه المهمة.</p>
+</div>
+</section>
+
+<!-- =================== 8 CHANGE =================== -->
+<section class="chapter">
+<h1 id="c8" class="ch"><span class="num">08</span>كشف التغيّر بين 2018 و2025</h1>
+
+<h2 id="c8-1"><span class="num">8.1</span>المنهجية</h2>
+<p>صُنّفت صورتا السنتين بأفضل نموذج (U-Net من الصفر) على المشهد الكامل كما في القسم 5.7، ثم قورنت الخريطتان بكسلاً ببكسل. يُرمَّز كل بكسل برقم واحد يجمع صنفه في السنتين:</p>
+<div class="eq"><i>k</i>(<i>x</i>) = <i>a</i>(<i>x</i>) · <i>n</i> + <i>b</i>(<i>x</i>)&nbsp;&nbsp;&nbsp;&nbsp;
+<i>A</i><sub><i>ij</i></sub> = |{ <i>x</i> : <i>a</i>(<i>x</i>) = <i>i</i>, <i>b</i>(<i>x</i>) = <i>j</i> }| × 10<sup>−4</sup> km²<span class="eqn">(5)</span></div>
+<p>حيث <i>a</i> و<i>b</i> صنفا البكسل في 2018 و2025، و<i>n</i> = 4 عدد الأصناف، و<i>A<sub>ij</sub></i> مساحة التحوّل من الصنف <i>i</i> إلى الصنف <i>j</i> (كل بكسل يمثّل 100 م²). القطر في المصفوفة <i>A</i> هو المساحة التي لم تتغيّر. ولتقليل التغيّرات الوهمية الناتجة عن أخطاء التصنيف، يُستبعد كل بكسل تقل ثقة النموذج فيه عن 0.6 في أيٍّ من السنتين. بهذا الشرط استُبعد 177.5 كم² (9.4% من المنطقة)، وبقيت 1703.7 كم² هي المساحة المحلَّلة التي تُحسب منها كل الأرقام التالية.</p>
+
+<h2 id="c8-2"><span class="num">8.2</span>الخرائط</h2>
+<p>يعرض الشكل 11 خريطتَي التصنيف وخريطة التغيّر، حيث يُلوَّن البكسل المتغيّر بلون صنفه الجديد. يظهر التوسّع العمراني (الأحمر) بوضوح في ثلاثة أنماط: امتداد الأحياء القائمة نحو الأطراف، وظهور تجمّعات سكنية جديدة متفرقة في الأراضي الزراعية جنوب المدينة وغربها، وخطوط عمران على امتداد الطرق الرئيسية. كما تظهر بقع خضراء جديدة متفرقة في الأطراف، وهي في الغالب أراضٍ زراعية كانت بوراً في موسم 2018.</p>
+<figure>
+  <img src="figures/f08_maps.png" alt="">
+  <figcaption id="fig11"><b>الشكل 11:</b> خريطتا التصنيف بنموذج U-Net لسنتي 2018 و2025، وخريطة التغيّر حيث يُلوَّن البكسل المتغيّر بلون صنفه في 2025.</figcaption>
+</figure>
+
+<h2 id="c8-3"><span class="num">8.3</span>تغيّر المساحات</h2>
+<figure class="tbl">
+  <figcaption id="tab8"><b>الجدول 8:</b> مساحة كل صنف في السنتين ضمن المساحة المحلَّلة (1703.7 كم²).</figcaption>
+  <table>
+    <tr><th>الصنف</th><th class="n">2018 (كم²)</th><th class="n">النسبة</th><th class="n">2025 (كم²)</th><th class="n">النسبة</th><th class="n">التغيّر الصافي (كم²)</th><th class="n">التغيّر النسبي</th></tr>
+    <tr><td><span class="sw" style="background:var(--built)"></span>مبانٍ</td><td class="n">327.2</td><td class="n">19.2%</td><td class="n">447.2</td><td class="n">26.2%</td><td class="n"><b>+120.0</b></td><td class="n"><b>+36.7%</b></td></tr>
+    <tr><td><span class="sw" style="background:var(--veg)"></span>غطاء نباتي</td><td class="n">599.2</td><td class="n">35.2%</td><td class="n">517.1</td><td class="n">30.4%</td><td class="n"><b>−82.2</b></td><td class="n"><b>−13.7%</b></td></tr>
+    <tr><td><span class="sw" style="background:var(--water)"></span>مياه</td><td class="n">50.6</td><td class="n">3.0%</td><td class="n">33.1</td><td class="n">1.9%</td><td class="n">−17.5</td><td class="n">−34.6%</td></tr>
+    <tr><td><span class="sw" style="background:var(--bare)"></span>أرض جرداء</td><td class="n">726.6</td><td class="n">42.6%</td><td class="n">706.3</td><td class="n">41.5%</td><td class="n">−20.3</td><td class="n">−2.8%</td></tr>
+  </table>
+</figure>
+<figure class="mid">
+  <img src="figures/f09_areas.png" alt="">
+  <figcaption id="fig12"><b>الشكل 12:</b> مساحة كل صنف في 2018 (فاتح) و2025 (داكن) مع التغيّر الصافي.</figcaption>
+</figure>
+<p>ارتفعت حصة المباني من 19.2% إلى 26.2% من المنطقة، بزيادة صافية قدرها 120.0 كم² خلال سبع سنوات، أي نحو 17 كم² سنوياً في المتوسط. في المقابل انخفضت حصة الغطاء النباتي من 35.2% إلى 30.4%. انخفاض المياه بنسبة 34.6% كبير نسبياً لكنه صغير بالأرقام المطلقة (17.5 كم²)، وقد يعكس جزئياً تذبذب مناسيب المياه والبرك الموسمية بين السنتين لا تحوّلاً دائماً في استخدام الأرض.</p>
+
+<h2 id="c8-4"><span class="num">8.4</span>مصفوفة التحوّل</h2>
+<p>التغيّر الصافي يُخفي حركة أكبر في الاتجاهين. تبيّن مصفوفة التحوّل (الشكل 13) أن 353.3 كم² (20.7% من المساحة المحلَّلة) تغيّر صنفها. أكبر التحوّلات:</p>
+<ul>
+  <li><b>غطاء نباتي ← مبانٍ: 98.8 كم²</b>، وهو التحوّل الأكبر وجوهر ظاهرة تآكل الحزام الأخضر.</li>
+  <li><b>أرض جرداء ← مبانٍ: 67.4 كم²</b>، أي أن نحو 40% من العمران الجديد قام على أراضٍ جرداء، والباقي في أغلبه على أراضٍ خضراء.</li>
+  <li><b>غطاء نباتي ↔ أرض جرداء: 59.4 و56.5 كم²</b> في الاتجاهين، وهو في معظمه دورة زراعية طبيعية (أرض تُزرع في سنة وتُترك بوراً في أخرى) لا تغيّر دائم.</li>
+  <li><b>مبانٍ ← أرض جرداء: 41.7 كم²</b>، وهو تحوّل غير متوقّع فيزيائياً بهذا الحجم، ويرجَّح أنه انعكاس لضعف التمييز بين الصنفين في الملصقات المرجعية (الفصل 10) أكثر منه هدماً فعلياً.</li>
+</ul>
+<figure class="narrow">
+  <img src="figures/f10_transitions.png" alt="">
+  <figcaption id="fig13"><b>الشكل 13:</b> مصفوفة التحوّل بالكم² (الصفوف: الصنف في 2018، الأعمدة: الصنف في 2025). القطر هو المساحة غير المتغيّرة.</figcaption>
+</figure>
+<p>إجمالاً كسبت المباني 167.2 كم² وخسرت 47.1 كم²، بينما خسر الغطاء النباتي 159.7 كم² وكسب 77.5 كم². أي أن الخسارة الإجمالية للغطاء النباتي ضعف الصافي تقريباً، لكن جزءاً منها يعوّضه استصلاح أو زراعة في مواقع أخرى.</p>
+
+<h2 id="c8-5"><span class="num">8.5</span>ثبات النتائج عبر النماذج</h2>
+<p>لاختبار ما إذا كانت الأرقام خاصية للنموذج المستخدم أم للبيانات، أُعيد كشف التغيّر بالشبكتين الأخريين. يبيّن الجدول 9 أن التحوّل الأهم، من الغطاء النباتي إلى المباني، شبه ثابت (98.8 و98.9 و102.5 كم²)، وكذلك نسبة التغيّر الكلية (بين 20.1% و20.7%). أما التحوّلات بين المباني والأرض الجرداء فتتفاوت أكثر بين النماذج، وهو متّسق مع كون هذه الحدود الأضعف في التصنيف.</p>
+<figure class="tbl">
+  <figcaption id="tab9"><b>الجدول 9:</b> نتائج كشف التغيّر بثلاثة نماذج مختلفة.</figcaption>
+  <table>
+    <tr><th>المؤشر</th><th class="n">U-Net من الصفر</th><th class="n">ResNet34 (عشوائي)</th><th class="n">ResNet34 (ImageNet)</th></tr>
+    <tr><td>المساحة المحلَّلة (كم²)</td><td class="n">1703.7</td><td class="n">1689.2</td><td class="n">1682.1</td></tr>
+    <tr><td>المساحة المتغيّرة (كم²)</td><td class="n">353.3</td><td class="n">340.4</td><td class="n">345.3</td></tr>
+    <tr><td>نسبة التغيّر</td><td class="n">20.7%</td><td class="n">20.1%</td><td class="n">20.5%</td></tr>
+    <tr class="best"><td>غطاء نباتي ← مبانٍ (كم²)</td><td class="n">98.8</td><td class="n">98.9</td><td class="n">102.5</td></tr>
+    <tr><td>أرض جرداء ← مبانٍ (كم²)</td><td class="n">67.4</td><td class="n">58.2</td><td class="n">69.8</td></tr>
+    <tr><td>غطاء نباتي ← أرض جرداء (كم²)</td><td class="n">59.4</td><td class="n">68.0</td><td class="n">70.0</td></tr>
+    <tr><td>مبانٍ ← أرض جرداء (كم²)</td><td class="n">41.7</td><td class="n">36.8</td><td class="n">34.2</td></tr>
+  </table>
+</figure>
+<div class="callout green">
+  <h4>النتيجة الرئيسية</h4>
+  <p>فقد حزام بغداد الأخضر نحو 100 كم² من غطائه النباتي لصالح العمران بين ربيعَي 2018 و2025 (قرابة 14 كم² سنوياً)، وزادت المساحة المبنية بأكثر من الثلث. هذا الرقم هو الأكثر موثوقية في النتائج لثباته عبر النماذج ولأن الحدّ بين النبات والمباني هو الأوضح طيفياً.</p>
+</div>
+</section>
+
+<!-- =================== 9 SYSTEM =================== -->
+<section class="chapter">
+<h1 id="c9" class="ch"><span class="num">09</span>النظام البرمجي ولوحة العرض</h1>
+
+<h2 id="c9-1"><span class="num">9.1</span>بنية الشيفرة</h2>
+<p>كُتب النظام بلغة Python ونُظّم بحيث تكون كل مرحلة سكربتاً مستقلاً يقرأ مخرجات المرحلة السابقة من القرص، وكل المنطق المشترك في حزمة <code>src/landcover</code>. يتيح هذا التنظيم إعادة تشغيل أي مرحلة وحدها (مثلاً إعادة التدريب دون إعادة تنزيل الصور)، وتغيير المنطقة أو السنوات أو الأصناف من ملف الإعدادات دون لمس الشيفرة.</p>
+<pre>configs/config.yaml        all settings: region, years, season, classes, training
+src/landcover/
+  gee.py                   Earth Engine: cloud-masked composites, Dynamic World voting
+  patches.py               256x256 patches and geographic block split
+  dataset.py               PyTorch Dataset, normalisation, augmentation
+  models.py                PixelMLP, UNet (from scratch), smp ResNet34 U-Nets
+  losses.py                Cross-Entropy + Dice
+  metrics.py / engine.py   confusion matrix, IoU, F1 / training loop
+  predict.py / change.py   tiled scene prediction / transition matrix and areas
+scripts/01 ... 10          one step each: export, patches, RF, train, evaluate,
+                           predict, change, manual eval, compare, deploy bundle
+dashboard/app.py           Streamlit dashboard
+tests/test_pipeline.py     end-to-end test on synthetic data (no internet)</pre>
+<p>يتحقق ملف الاختبار من سلامة خط المعالجة كاملاً على بيانات صناعية صغيرة: التقطيع، والتقسيم، والتدريب لحقبة واحدة، والتقييم، والتصنيف، وكشف التغيّر، فيمكن اكتشاف أي كسر في الشيفرة خلال ثوانٍ ودون اتصال بالإنترنت.</p>
+
+<h2 id="c9-2"><span class="num">9.2</span>لوحة العرض التفاعلية</h2>
+<p>بُنيت لوحة عرض بمكتبة Streamlit لتقديم النتائج لغير المتخصصين (الشكل 14). تقرأ اللوحة خرائط الأصناف والثقة، وتعيد حساب التغيّر والمساحات ومصفوفة التحوّل فورياً عند تغيير النموذج أو السنتين أو حدّ الثقة، فيمكن مثلاً رؤية أثر رفع الحدّ من 0.6 إلى 0.8 على المساحة المتغيّرة مباشرة.</p>
+<figure>
+  <img src="figures/f12_dashboard.png" alt="" style="border:0.6pt solid var(--line)">
+  <figcaption id="fig14"><b>الشكل 14:</b> لوحة العرض المنشورة على الإنترنت: المؤشرات الرئيسية وأداة المقارنة بين صورتي 2018 و2025.</figcaption>
+</figure>
+<figure class="tbl">
+  <figcaption id="tab10"><b>الجدول 10:</b> تبويبات لوحة العرض.</figcaption>
+  <table>
+    <tr><th style="width:22%">التبويب</th><th>المحتوى</th></tr>
+    <tr><td>Compare</td><td>شريط تمرير للمقارنة بين صورتي السنتين، ثم بين خريطتي التصنيف، وخريطة التغيّر</td></tr>
+    <tr><td>Map</td><td>خريطة تفاعلية (Folium) بطبقات قابلة للإظهار والإخفاء فوق صور Esri الحديثة</td></tr>
+    <tr><td>Areas &amp; transitions</td><td>جدول المساحات ومخطط بياني ومصفوفة التحوّل وأكبر التحوّلات</td></tr>
+    <tr><td>Confidence</td><td>خرائط ثقة النموذج للسنتين، والمساحة المستبعدة عند الحدّ المختار</td></tr>
+    <tr><td>Model</td><td>مقاييس الاختبار ومصفوفة الالتباس ومنحنيات التدريب ومقارنة النماذج</td></tr>
+    <tr><td>Export</td><td>تنزيل خريطة التغيّر وخريطة الأصناف بصيغة GeoTIFF، وتقرير PDF، وجدول المساحات CSV</td></tr>
+  </table>
+</figure>
+
+<h2 id="c9-3"><span class="num">9.3</span>النشر</h2>
+<p>نُشرت اللوحة على منصة Railway داخل حاوية Docker تحتوي فقط ما تحتاجه اللوحة (دون PyTorch أو Earth Engine)، فيكتمل البناء في نحو دقيقة. ولأن الصور الأصلية تبلغ 1.4 غيغابايت، يُنشئ السكربت <code>10_build_deploy_bundle.py</code> حزمة بيانات خفيفة (60 ميغابايت) تضم خرائط النماذج الثلاثة العميقة وصورة ملوّنة مصغّرة. ترتبط الخدمة بمستودع GitHub فتُنشر أي نسخة جديدة تلقائياً.</p>
+<div class="callout green">
+  <p><b>لوحة العرض:</b> <span class="en">https://dashboard-production-76524ca8.up.railway.app</span><br>
+  <b>الشيفرة المصدرية:</b> <span class="en">https://github.com/AhmedITD/landcover-change-iraq</span></p>
+</div>
+</section>
+
+<!-- =================== 10 LIMITATIONS =================== -->
+<section class="chapter">
+<h1 id="c10" class="ch"><span class="num">10</span>القيود ومصادر الخطأ</h1>
+<p>تُفهم النتائج السابقة بدقة فقط في ضوء القيود التالية، مرتّبة حسب أهميتها.</p>
+
+<h2 id="c10-1"><span class="num">10.1</span>الملصقات المرجعية ليست حقيقة أرضية</h2>
+<p>كل الملصقات، في التدريب والاختبار معاً، مأخوذة من Dynamic World. لذلك يتعلّم النموذج أخطاء Dynamic World المنتظمة، ولا يكشفها التقييم. المثال الأوضح الذي لاحظناه: يصنّف Dynamic World أحياء سكنية كثيفة كمدينة الصدر أرضاً جرداء بالكامل تقريباً، على الأرجح لأن الأسطح الترابية المتلاصقة في الأحياء الكثيفة تشبه التربة طيفياً، وقد تعلّم النموذج هذا السلوك. النتيجة أن الحدّ بين المباني والأرض الجرداء هو الأضعف في النظام، وأن أرقام التحوّل بينهما (كتحوّل 41.7 كم² من مبانٍ إلى أرض جرداء) أقل موثوقية من أرقام التحوّل بين النبات والمباني.</p>
+
+<h2 id="c10-2"><span class="num">10.2</span>غياب البساتين صنفاً مستقلاً</h2>
+<p>بسبب ضعف Dynamic World في رصد الأشجار في المنطقة (0.1% مقابل 17% في WorldCover)، دُمجت البساتين مع المحاصيل. فلا يستطيع النظام حالياً التمييز بين تجريف بستان نخيل قديم وتحويل حقل موسمي، مع أن الأول خسارة أكبر بيئياً.</p>
+
+<h2 id="c10-3"><span class="num">10.3</span>عدم وجود تقييم يدوي مستقل</h2>
+<p>توصي أدبيات تقدير المساحات [18] بتقييم الخرائط وتصحيح مساحاتها بعيّنة مرجعية مستقلة يُفسَّر كل نقطة فيها بصرياً على صور عالية الدقة. جهّز المشروع الأداة لذلك (<code>08_eval_manual.py</code> وقالب النقاط)، لكن رسم 300 إلى 500 نقطة يدوياً لم يُنجز بعد، فالمساحات المذكورة تقديرات من الخريطة مباشرة دون فترات ثقة.</p>
+
+<h2 id="c10-4"><span class="num">10.4</span>تراكم الأخطاء في كشف التغيّر</h2>
+<p>بدقة كلية 95.8% لكل خريطة، وبافتراض استقلال الأخطاء، تكون نسبة البكسلات الصحيحة في الخريطتين معاً نحو 0.958² ≈ 91.8%، أي أن قرابة 8% من البكسلات قد تحمل خطأً في إحدى السنتين، وكل خطأ منها يظهر تغيّراً وهمياً. شرط الثقة يقلل هذه النسبة لكنه لا يلغيها، ولهذا يحتاج كشف التغيّر إلى عيّنة تقييم خاصة به تركّز على البكسلات المتغيّرة.</p>
+
+<h2 id="c10-5"><span class="num">10.5</span>قيود أخرى</h2>
+<ul>
+  <li><b>موسم واحد:</b> تمثّل كل سنة بموسم نيسان–حزيران فقط، فالأرض المتروكة بوراً في ذلك الموسم تُصنَّف جرداء، وهذا يفسّر جزءاً من التحوّلات بين النبات والأرض الجرداء.</li>
+  <li><b>التدريب على المعالج المركزي:</b> امتلاء القرص منع تثبيت نسخة PyTorch الداعمة لمعالج الرسوميات (RTX 4050)، فاقتصر التدريب على 15 حقبة. منحنيات التحقق لم تستقر تماماً، وقد يتغيّر ترتيب النماذج المتقاربة مع تدريب أطول.</li>
+  <li><b>حجم مجموعة الاختبار:</b> 72 رقعة تمثّل 36 موقعاً جغرافياً في السنتين، وهو عدد محدود يجعل الفروق الصغيرة بين النماذج (مثل 0.010 في mIoU) غير حاسمة إحصائياً.</li>
+  <li><b>المياه:</b> صنف صغير المساحة وشديد التأثر بالموسم ومنسوب النهر، فتغيّره النسبي الكبير (−34.6%) لا يعني بالضرورة تغيّراً في استخدام الأرض.</li>
+</ul>
+</section>
+
+<!-- =================== 11 CONCLUSION =================== -->
+<section class="chapter">
+<h1 id="c11" class="ch"><span class="num">11</span>الخلاصة والأعمال المستقبلية</h1>
+<h2 id="c11-1"><span class="num">11.1</span>الخلاصة</h2>
+<p>بنى المشروع نظاماً متكاملاً لرسم خرائط الغطاء الأرضي وتغيّره من صور Sentinel-2، يبدأ من الصورة الخام وينتهي بلوحة عرض منشورة على الإنترنت، وطبّقه على حزام بغداد بين 2018 و2025. أبرز الاستنتاجات:</p>
+<ol>
+  <li>يمكن بناء بيانات تدريب كافية دون رسم يدوي باستخدام Dynamic World، بشرط اختيار طريقة دمج مناسبة: التصويت الزمني أبقى 80% من البكسلات مقابل 17% لمتوسط الاحتمالات.</li>
+  <li>السياق المكاني هو العامل الحاسم في الأداء: رفعت U-Net قيمة mIoU من 0.68 إلى 0.92، ورفعت IoU المباني من 0.29 إلى 0.84 مقارنة بشبكة MLP بالبيانات نفسها.</li>
+  <li>U-Net متوسطة الحجم مكتوبة من الصفر تفوّقت على مشفّر ResNet34 المدرّب على ImageNet، وأرجح الأسباب حفاظها على الدقة المكانية الكاملة في طبقاتها الأولى. للتدريب المسبق أثر إيجابي لكنه أصغر، يظهر أساساً في سرعة التقارب.</li>
+  <li>فقد الحزام الأخضر نحو 100 كم² من غطائه النباتي لصالح العمران خلال سبع سنوات، وزادت المساحة المبنية بنسبة 36.7%، وهي نتيجة ثابتة عبر ثلاثة نماذج.</li>
+</ol>
+
+<h2 id="c11-2"><span class="num">11.2</span>الأعمال المستقبلية</h2>
+<ul>
+  <li><b>تقييم يدوي مستقل:</b> رسم 300 إلى 500 نقطة مرجعية على صور عالية الدقة، موزّعة طبقياً على الأصناف وعلى فئات التغيّر، وحساب مساحات مصحَّحة بفترات ثقة وفق [18].</li>
+  <li><b>فصل البساتين:</b> استخدام سلسلة زمنية شهرية لمؤشر NDVI وشبكة LSTM، كما في محاضرة الشبكات التكرارية، للتمييز بين المحاصيل الموسمية والبساتين دائمة الخضرة، وهو ما يعجز عنه Dynamic World. أعدّ المشروع تصدير هذه السلسلة (<code>--monthly-ndvi</code>).</li>
+  <li><b>تدريب أطول على GPU:</b> إعادة التدريب لخمسين حقبة على معالج الرسوميات، ومقارنة DeepLabV3+ المهيّأة في الشيفرة.</li>
+  <li><b>ملصقات أدق للمباني:</b> دمج ESA WorldCover أو بيانات المباني المفتوحة لتصحيح خطأ الأحياء الكثيفة.</li>
+  <li><b>التوسّع الزمني والمكاني:</b> تحليل سنوي بين 2018 و2025 لرصد اتجاه التسارع، وتطبيق النظام على مدن عراقية أخرى وعلى الأهوار بعد فصل صنف القصب.</li>
+</ul>
+</section>
+
+<!-- =================== REFERENCES =================== -->
+<section class="chapter">
+<h1 id="c12" class="ch"><span class="num"></span>المراجع</h1>
+<ol class="refs">
+  <li>Drusch, M., et al. (2012). Sentinel-2: ESA's optical high-resolution mission for GMES operational services. <i>Remote Sensing of Environment</i>, 120, 25–36.</li>
+  <li>Brown, C. F., et al. (2022). Dynamic World, near real-time global 10 m land use land cover mapping. <i>Scientific Data</i>, 9, 251.</li>
+  <li>Zanaga, D., et al. (2022). <i>ESA WorldCover 10 m 2021 v200</i>. Zenodo.</li>
+  <li>Pasquarella, V. J., Brown, C. F., Czerwinski, W., &amp; Rucklidge, W. J. (2023). Comprehensive quality assessment of optical satellite imagery using weakly supervised video learning. <i>CVPR Workshops</i>.</li>
+  <li>Gorelick, N., et al. (2017). Google Earth Engine: Planetary-scale geospatial analysis for everyone. <i>Remote Sensing of Environment</i>, 202, 18–27.</li>
+  <li>Rouse, J. W., Haas, R. H., Schell, J. A., &amp; Deering, D. W. (1974). Monitoring vegetation systems in the Great Plains with ERTS. <i>NASA SP-351</i>, 309–317.</li>
+  <li>Zha, Y., Gao, J., &amp; Ni, S. (2003). Use of normalized difference built-up index in automatically mapping urban areas from TM imagery. <i>International Journal of Remote Sensing</i>, 24(3), 583–594.</li>
+  <li>Xu, H. (2006). Modification of normalised difference water index (NDWI) to enhance open water features in remotely sensed imagery. <i>International Journal of Remote Sensing</i>, 27(14), 3025–3033.</li>
+  <li>Breiman, L. (2001). Random forests. <i>Machine Learning</i>, 45(1), 5–32.</li>
+  <li>Ronneberger, O., Fischer, P., &amp; Brox, T. (2015). U-Net: Convolutional networks for biomedical image segmentation. <i>MICCAI</i>, LNCS 9351, 234–241.</li>
+  <li>He, K., Zhang, X., Ren, S., &amp; Sun, J. (2016). Deep residual learning for image recognition. <i>CVPR</i>, 770–778.</li>
+  <li>Milletari, F., Navab, N., &amp; Ahmadi, S.-A. (2016). V-Net: Fully convolutional neural networks for volumetric medical image segmentation. <i>3DV</i>, 565–571.</li>
+  <li>Loshchilov, I., &amp; Hutter, F. (2019). Decoupled weight decay regularization. <i>ICLR</i>.</li>
+  <li>Loshchilov, I., &amp; Hutter, F. (2017). SGDR: Stochastic gradient descent with warm restarts. <i>ICLR</i>.</li>
+  <li>Iakubovskii, P. (2019). <i>Segmentation Models PyTorch</i>. GitHub repository.</li>
+  <li>Paszke, A., et al. (2019). PyTorch: An imperative style, high-performance deep learning library. <i>NeurIPS</i>, 32.</li>
+  <li>Singh, A. (1989). Digital change detection techniques using remotely-sensed data. <i>International Journal of Remote Sensing</i>, 10(6), 989–1003.</li>
+  <li>Olofsson, P., et al. (2014). Good practices for estimating area and assessing accuracy of land change. <i>Remote Sensing of Environment</i>, 148, 42–57.</li>
+  <li>Deng, J., et al. (2009). ImageNet: A large-scale hierarchical image database. <i>CVPR</i>, 248–255.</li>
+  <li>Ioffe, S., &amp; Szegedy, C. (2015). Batch normalization: Accelerating deep network training by reducing internal covariate shift. <i>ICML</i>, 448–456.</li>
+</ol>
+</section>
+
+<!-- =================== APPENDICES =================== -->
+<section class="chapter">
+<h1 id="c13" class="ch"><span class="num"></span>الملاحق</h1>
+
+<h2 id="c13-1"><span class="num">أ</span>أوامر تشغيل النظام</h2>
+<p>يكفي تثبيت المتطلبات ثم تشغيل السكربتات بالترتيب. كل الإعدادات تُقرأ من <code>configs/config.yaml</code>.</p>
+<pre>pip install -r requirements.txt
+python tests/test_pipeline.py                      # sanity check, synthetic data
+python scripts/01_export_gee.py --dry-run          # then without --dry-run
+python scripts/02_make_patches.py
+python scripts/03_train_rf.py
+python scripts/04_train.py    --model unet         # mlp | unet | unet_resnet34 | unet_resnet34_scratch
+python scripts/05_evaluate.py --model unet
+python scripts/06_predict.py  --model unet
+python scripts/07_change.py   --model unet
+python scripts/09_compare.py
+streamlit run dashboard/app.py</pre>
+
+<h2 id="c13-2"><span class="num">ب</span>الإعدادات المستخدمة</h2>
+<figure class="tbl">
+  <figcaption id="tab11"><b>الجدول 11:</b> أهم قيم ملف الإعدادات في التجارب المعروضة.</figcaption>
+  <table>
+    <tr><th style="width:34%">الإعداد</th><th>القيمة</th></tr>
+    <tr><td>المنطقة (min lon, min lat, max lon, max lat)</td><td class="en">[44.15, 33.10, 44.60, 33.50] · EPSG:32638 · 10 m</td></tr>
+    <tr><td>السنتان والموسم</td><td>2018 و2025 · من 1 نيسان إلى 30 حزيران</td></tr>
+    <tr><td>مجموعة الصور</td><td class="en">COPERNICUS/S2_HARMONIZED (L1C)</td></tr>
+    <tr><td>الغيوم</td><td class="en">Cloud Score+ cs_cdf ≥ 0.60 · scenes ≤ 60% cloudy · median</td></tr>
+    <tr><td>الملصقات</td><td>Dynamic World بالتصويت · اتفاق ≥ 0.70 · القيمة المهملة 255</td></tr>
+    <tr><td>الرقع</td><td>256 × 256 · خطوة 256 · كتل 1024 · 70/15/15 · صلاحية ≥ 50%</td></tr>
+    <tr><td>التدريب</td><td>AdamW · lr = 0.001 · wd = 0.0001 · batch 8 · Dice وزنه 1 · seed 42</td></tr>
+    <tr><td>الغابة العشوائية</td><td>200 شجرة · 20,000 بكسل لكل صنف · اختبار على 2 مليون بكسل</td></tr>
+    <tr><td>التصنيف الكامل</td><td>نافذة 256 · خطوة 192 · متوسط احتمالات Softmax</td></tr>
+    <tr><td>كشف التغيّر</td><td>ثقة ≥ 0.60 في السنتين</td></tr>
+  </table>
+</figure>
+
+<h2 id="c13-3"><span class="num">ج</span>ارتباط المشروع بمفردات المادة</h2>
+<figure class="tbl">
+  <figcaption id="tab12"><b>الجدول 12:</b> المفاهيم المأخوذة من المادة وموضعها في المشروع وما أُضيف عليها.</figcaption>
+  <table>
+    <tr><th style="width:24%">من المادة</th><th style="width:34%">موضعه في المشروع</th><th>الإضافة</th></tr>
+    <tr><td>Lab 1: Tensors</td><td>كل رقعة Tensor بأبعاد (13، 256، 256)</td><td>13 قناة بدل قناة واحدة</td></tr>
+    <tr><td>Lab 2–3: Perceptron وMLP</td><td><code>PixelMLP</code> في <code>models.py</code></td><td>MLP مطبّقة على كل بكسل بالتفاف 1×1</td></tr>
+    <tr><td>Lab 4–5 والمحاضرات 3–4: الانحدار التدرّجي والانتشار العكسي</td><td>حلقة التدريب في <code>engine.py</code></td><td>AdamW وجدول جيب التمام</td></tr>
+    <tr><td>Lab 6–7: MNIST ومصفوفة الالتباس</td><td><code>metrics.py</code> وجدول أكثر الأصناف التباساً</td><td>IoU وF1 لكل صنف</td></tr>
+    <tr><td>المحاضرتان 6–7: CNN</td><td><code>UNet</code> مكتوبة من الصفر</td><td>مفكّك ووصلات تخطٍّ لتصنيف كل بكسل</td></tr>
+    <tr><td>خارج المادة</td><td>ResNet34 U-Net وخسارة Dice والتوسيع</td><td>التعلّم بالنقل ومعالجة عدم توازن الأصناف</td></tr>
+    <tr><td>المحاضرة 8: RNN</td><td>امتداد مقترح: LSTM على NDVI الشهري</td><td>فصل البساتين عن المحاصيل (الفصل 11)</td></tr>
+  </table>
+</figure>
+</section>
+
+</body>
+</html>
