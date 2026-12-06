@@ -14,6 +14,8 @@ outputs/*
 *.tif
 *.pt
 *.joblib
+# small bundle for the hosted dashboard (scripts/10_build_deploy_bundle.py)
+!deploy/**/*.tif
 
 # Course PDFs are not ours to publish
 Course Materials/

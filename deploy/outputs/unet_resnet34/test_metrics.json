@@ -1,0 +1,90 @@
+{
+  "overall_accuracy": 0.9477542075959688,
+  "mIoU": 0.8901971125452771,
+  "mean_F1": 0.9404575817884328,
+  "per_class": {
+    "built": {
+      "IoU": 0.7724,
+      "F1": 0.8716,
+      "precision": 0.8019,
+      "recall": 0.9546,
+      "support": 517059
+    },
+    "vegetation": {
+      "IoU": 0.9157,
+      "F1": 0.956,
+      "precision": 0.9719,
+      "recall": 0.9406,
+      "support": 2153984
+    },
+    "water": {
+      "IoU": 0.9333,
+      "F1": 0.9655,
+      "precision": 0.9919,
+      "recall": 0.9404,
+      "support": 106120
+    },
+    "bare": {
+      "IoU": 0.9394,
+      "F1": 0.9687,
+      "precision": 0.9789,
+      "recall": 0.9588,
+      "support": 1147287
+    }
+  },
+  "loss": 0.2421571777926551,
+  "top_confusions": [
+    {
+      "true": "vegetation",
+      "predicted": "built",
+      "count": 107747
+    },
+    {
+      "true": "bare",
+      "predicted": "vegetation",
+      "count": 33356
+    },
+    {
+      "true": "vegetation",
+      "predicted": "bare",
+      "count": 19436
+    },
+    {
+      "true": "built",
+      "predicted": "vegetation",
+      "count": 19293
+    },
+    {
+      "true": "bare",
+      "predicted": "built",
+      "count": 13939
+    }
+  ],
+  "confusion_matrix": [
+    [
+      493573,
+      19293,
+      62,
+      4131
+    ],
+    [
+      107747,
+      2026050,
+      751,
+      19436
+    ],
+    [
+      249,
+      5966,
+      99799,
+      106
+    ],
+    [
+      13939,
+      33356,
+      0,
+      1099992
+    ]
+  ],
+  "checkpoint_epoch": 12
+}

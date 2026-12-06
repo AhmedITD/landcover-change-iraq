@@ -1,0 +1,10 @@
+# Only what dashboard/app.py needs (no PyTorch, no Earth Engine). Used by the Dockerfile.
+streamlit==1.56.0
+streamlit-folium==0.28.1
+folium==1.0.0
+rasterio==1.4.4
+numpy==2.4.4
+pandas==3.0.2
+matplotlib==3.10.9
+pyyaml==6.0.3
+pillow==12.2.0

@@ -54,7 +54,12 @@ def read_raster(p: str, indexes=None, factor: int = 1):
 def true_color_preview(year: int):
     p = RAW / f"{raster_name(cfg, 's2', year)}.tif"
     if not p.exists():
-        return None, None
+        # hosted version: 3-band preview written by scripts/10_build_deploy_bundle.py
+        pv = RAW.parent / "preview" / f"s2rgb_{cfg['aoi']['name']}_{year}.tif"
+        if not pv.exists():
+            return None, None
+        arr, prof = read_raster(str(pv))
+        return true_color(arr, ["B4", "B3", "B2"]), prof
     import rasterio
     with rasterio.open(p) as src:
         factor = max(1, int(np.ceil(max(src.height, src.width) / DISPLAY)))
@@ -199,7 +204,7 @@ with tab_map:
     from streamlit_folium import st_folium
 
     (s, w), (n, e) = wgs84_bounds(prof)
-    fmap = folium.Map(location=[(s + n) / 2, (w + e) / 2], zoom_start=11, tiles="CartoDB positron", control_scale=True)
+    fmap = folium.Map(location=[(s + n) / 2, (w + e) / 2], zoom_start=11, tiles="OpenStreetMap",control_scale=True)
     folium.TileLayer("Esri.WorldImagery", name="Esri imagery (today)").add_to(fmap)
     # overlays use the downsampled arrays with a matching (coarser) profile, never full resolution
     step = max(1, int(np.ceil(max(cls_a.shape) / DISPLAY)))

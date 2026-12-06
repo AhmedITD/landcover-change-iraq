@@ -1,0 +1,10 @@
+.venv/
+venv/
+.git/
+data/raw/
+data/patches/
+outputs/
+notebooks/
+Course Materials/
+temp/
+**/__pycache__/
