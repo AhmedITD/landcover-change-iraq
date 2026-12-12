@@ -43,7 +43,10 @@ plt.rcParams.update({
 
 
 def save(fig, name):
-    fig.savefig(FIG / name)
+    if name.endswith(".jpg"):  # photo-like figures: JPEG keeps the PDF small
+        fig.savefig(FIG / name, pil_kwargs={"quality": 86})
+    else:
+        fig.savefig(FIG / name)
     plt.close(fig)
     print("wrote", name)
 
@@ -74,7 +77,7 @@ for ax, y in zip(axes, (2018, 2025)):
     ax.set_title(f"Sentinel-2 true colour, Apr-Jun {y}")
     ax.set_axis_off()
 fig.tight_layout()
-save(fig, "f01_true_colour.png")
+save(fig, "f01_true_colour.jpg")
 
 # 2. Dynamic World labels with ignored pixels
 cmap = ListedColormap(COLORS + ["#ffffff"])
@@ -268,8 +271,8 @@ with rasterio.open(ROOT / "deploy" / "preview" / "s2rgb_baghdad_green_belt_2025.
     img = stretch(s.read())
 h, w = img.shape[:2]
 crop = img[int(h * 0.22):int(h * 0.22) + int(w * 0.62), :]
-plt.imsave(FIG / "f00_cover.png", np.clip(crop, 0, 1))
-print("wrote f00_cover.png")
+plt.imsave(FIG / "f00_cover.jpg", np.clip(crop, 0, 1), pil_kwargs={"quality": 86})
+print("wrote f00_cover.jpg")
 
 # 11. Feature importance (Random Forest)
 fi = metrics["random_forest"]["feature_importance"]

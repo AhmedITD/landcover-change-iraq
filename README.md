@@ -4,6 +4,33 @@
 نظام ياخذ صورتين Sentinel-2 لنفس المنطقة بسنتين مختلفة، يصنّف كل بكسل لأربع أصناف
 (مباني، غطاء نباتي، ماي، أرض جرداء)، ويطلع خريطة التغيّر ومساحاته بالكم².
 
+## معلومات التسليم
+
+**جامعة بغداد · كلية الهندسة الخوارزمي · قسم هندسة الميكاترونكس · المرحلة الرابعة · Deep Learning**
+
+**أعضاء المجموعة:** أحمد عماد طارق · مريم حيدر سالم · صهيب حسن علي · سرى علي خضير
+
+| | الرابط |
+|---|---|
+| التقرير التقني (PDF، 32 صفحة) | [report/technical_report.pdf](report/technical_report.pdf) |
+| الكود كامل | https://github.com/AhmedITD/landcover-change-iraq |
+| الداشبورد أونلاين | https://dashboard-production-76524ca8.up.railway.app |
+
+### الـ Dataset
+
+كل البيانات مفتوحة ومجانية، وتنسحب بـ Google Earth Engine عن طريق `scripts/01_export_gee.py`:
+
+| البيانات | الاستخدام بالمشروع | الرابط |
+|---|---|---|
+| Sentinel-2 MSI Level-1C (Harmonized) | الصور: 10 bands + NDVI و NDBI و MNDWI، موسم نيسان–حزيران 2018 و 2025 | https://developers.google.com/earth-engine/datasets/catalog/COPERNICUS_S2_HARMONIZED |
+| Dynamic World V1 | labels التدريب والاختبار (تصويت زمني، اتفاق ≥ 0.7) | https://developers.google.com/earth-engine/datasets/catalog/GOOGLE_DYNAMICWORLD_V1 |
+| Cloud Score+ S2_HARMONIZED V1 | إزالة الغيوم (`cs_cdf ≥ 0.6`) | https://developers.google.com/earth-engine/datasets/catalog/GOOGLE_CLOUD_SCORE_PLUS_V1_S2_HARMONIZED |
+| ESA WorldCover 10m v200 | مقارنة صنف الأشجار (ليش دمجنا البساتين ويا الغطاء النباتي) | https://developers.google.com/earth-engine/datasets/catalog/ESA_WorldCover_v200 |
+
+المنطقة: حزام بغداد `[44.15, 33.10, 44.60, 33.50]`، بدقة 10 م (4217 × 4461 بكسل، ~1881 كم²).
+بعد التقطيع: 542 رقعة 256×256 (407 train، 63 val، 72 test) بتقسيم جغرافي.
+الملفات الخام (~1.4 GB) ما مرفوعة على GitHub لحجمها، وتتولد من جديد بالسكربت.
+
 > بدينا بستة أصناف، بس Dynamic World على حزام بغداد يصنّف 0.1% بس كأشجار (ESA WorldCover يقول 17%)
 > و0% قصب، فالموديل ما راح يتعلمهم. دمجنا الزراعة والأشجار والقصب بصنف "غطاء نباتي".
 > لمنطقة الأهوار، نرجّع القصب صنف منفصل من `configs/config.yaml`.
@@ -54,7 +81,7 @@ python tests/test_pipeline.py            # يتأكد إن كلشي يشتغل
 **قبل الخطوة 1:** سجّلوا Google Cloud project بـ Earth Engine (مجاني لغير التجاري)،
 وحطوا اسمه بـ `project.gee_project` بالـ config. أول مرة أضيفوا `--authenticate`.
 
-**على الجهاز:** البيئة `.venv` بيها PyTorch مع CUDA (RTX 4050). شغّلوا الأوامر بـ `.venv\Scripts\python.exe`.
+**على الجهاز:** البيئة `.venv` بيها PyTorch للـ CPU (ما بقت مساحة لنسخة CUDA). شغّلوا الأوامر بـ `.venv\Scripts\python.exe`.
 
 **على Colab** (إذا ماكو GPU): [notebooks/train_colab.ipynb](notebooks/train_colab.ipynb)، أو ارفعوا المجلد لـ Drive وبالـ notebook:
 ```python
@@ -126,7 +153,8 @@ from google.colab import drive; drive.mount('/content/drive')
 
 ## الباقي
 
-- [ ] تثبيت المنطقة والسنوات ويا الدكتور، وتشغيل `01_export_gee.py --dry-run`
+- [x] تنزيل البيانات، التدريب، التقييم، كشف التغيّر
+- [x] التقرير التقني (`report/`) والداشبورد أونلاين
 - [ ] رسم النقاط اليدوية
 - [x] الداشبورد (`dashboard/app.py`): مقارنة بـ slider، خريطة بطبقات، جدول المساحات، مصفوفة التحوّل، خريطة الثقة، تصدير GeoTIFF و PDF
 - [ ] اختياري: LSTM على NDVI الشهري
