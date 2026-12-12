@@ -1,4 +1,4 @@
-  """Cut full-scene arrays into 256x256 patches with a geographic train/val/test split.
+"""Cut full-scene arrays into 256x256 patches with a geographic train/val/test split.
 
 Why geographic: neighbouring patches look alike, so a random split leaks the
 test area into training and inflates accuracy. The scene is divided into
